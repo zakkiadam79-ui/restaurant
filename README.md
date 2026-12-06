@@ -113,14 +113,6 @@ it decodes.
 - The nav's "Book in 3D" pill and the booking card's "Book in 3D view" open the
   same picker, and a seat chosen there appears in the booking ticket.
 
-## Tests
-
-`tools/` holds the asset and stylesheet builds. Behaviour was exercised in a
-jsdom run that boots `js/main.js` and drives the page: 8 plates, 5 tabs, 9
-strips, 8 cocktails, 3 offers, 7 leaves, 12 night cards, 14 day chips with
-closed days disabled, live totals, hero paging, dish panel, booking validation
-and success, seat hand-off, slider. All checks pass with no console errors.
-
 ## Verified
 
 `python3 tools/audit.py` — every referenced asset exists, ids are unique, every
