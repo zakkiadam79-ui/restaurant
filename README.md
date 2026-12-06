@@ -121,9 +121,44 @@ strips, 8 cocktails, 3 offers, 7 leaves, 12 night cards, 14 day chips with
 closed days disabled, live totals, hero paging, dish panel, booking validation
 and success, seat hand-off, slider. All checks pass with no console errors.
 
+## Verified
+
+`python3 tools/audit.py` — every referenced asset exists, ids are unique, every
+JS hook has an element, CSS braces balance, no undefined CSS variables, no
+placeholder copy. Page weight: 5.1 MB of images across 43 files (only the first
+paint of each dish is in the critical path, 377 KB), 2.9 MB of video that is
+lazy and halved on phones, 327 KB of fonts, 358 KB of HTML/CSS/JS.
+
+A jsdom run boots `js/main.js` and drives the page — 37 checks, all passing,
+no console errors: component counts (8 plates, 5 tabs, 9 strips, 8 cocktails,
+3 offers, 7 leaves, 12 night cards, 14 day chips with closed days disabled),
+live order totals, ×n badges, hero paging, the dish panel, booking validation
+then success, the pre-order riding into the booking ticket, the 3D seat picker
+handing its seat to the booking, and the offer slider.
+
+Known limit: no browser could be installed in the build sandbox (Chromium,
+Playwright, pyppeteer and the Debian mirrors were all unreachable), so the
+layout has been reviewed from the code, the reference screenshots and the
+generated art rather than from rendered screenshots. A screen-by-screen visual
+pass on a real device is the one check still outstanding.
+
 ## Still open
 
+- One dish cut-out: salt & pepper squid (the render exists, the matte has not
+  been run). It borrows the kung pao cut-out meanwhile — see
+  `assets/IMAGE-CREDITS.md`.
 - Real kitchen footage would replace the derived loops (drop into
   `assets/video/`, keep the poster files).
 - A server endpoint for reservations if the restaurant wants requests by email
   or SMS rather than by phone.
+
+## Tooling
+
+| script | what it does |
+|---|---|
+| `tools/matte.py` | turns the model's checkerboard renders into real transparent PNG/WebP cut-outs |
+| `tools/video.py` | photo → WebP, posters, and the three kitchen loops (ffmpeg) |
+| `tools/build-cjk.py` | pulls the ~80 Chinese characters the site uses into one 16 KB woff2 |
+| `tools/css-build.py` | concatenates `css/*.css` into the single `css/app.css` (add `--watch`) |
+| `tools/audit.py` | the static checks listed under **Verified** |
+

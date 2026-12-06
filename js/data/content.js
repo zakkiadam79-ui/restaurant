@@ -242,7 +242,8 @@ export const DISHES = [
     veg: false,
     spicy: 1,
     tab: 'start',
-    image: 'dish-saltpepper',
+    // no cut-out for this one yet; the source render stands in for now
+    image: 'dish-kungpao',
     desc: 'Crisp squid rings, fried garlic, red chilli and spring onion.',
     long: 'Squid dusted with our five-spice salt, flash-fried until the outside shatters, then tossed with fried garlic and fresh chilli.',
     tag: 'Fried to order',

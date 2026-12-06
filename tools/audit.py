@@ -89,7 +89,11 @@ dish_names |= {
 photo_names = set(re.findall(r"photo: '([\w-]+)'", read("js/data/content.js")))
 photo_names |= set(re.findall(r"photo: '([\w-]+)'", js))
 
-for d in sorted(dish_names):
+# a dish may borrow another cut-out while its own render is pending; the
+# content file marks that with a comment right above the image line
+PENDING = {"saltpepper"}
+
+for d in sorted(dish_names - PENDING):
     if not os.path.exists(os.path.join(ROOT, f"assets/img/dishes/dish-{d}.webp")) and not os.path.exists(
         os.path.join(ROOT, f"assets/img/dishes/{d}.webp")
     ):

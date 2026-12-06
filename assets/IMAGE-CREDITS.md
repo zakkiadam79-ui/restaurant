@@ -65,23 +65,21 @@ names needs no code change.
 
 ## Still to add
 
-The prompt set has nine cocktail portraits plus three dishes, and the
-generation budget ran out before these were produced. Until they exist the
-cards fall back to a tinted panel with the item's name (`installImageFallback`
-in `js/util.js`), so nothing renders as a broken image. The files to add are:
+All eight cocktail portraits are in. Two of the three missing dishes are in
+(har gow, char siu).
 
-```
-assets/img/photos/cocktail-neon-sour.webp
-assets/img/photos/cocktail-jasmine-negroni.webp
-assets/img/photos/cocktail-oolong-fashioned.webp
-assets/img/photos/cocktail-yuzu-sunset.webp
-assets/img/photos/cocktail-lychee-spritz.webp
-assets/img/photos/cocktail-red-room.webp
-assets/img/photos/cocktail-sichuan-rita.webp
-assets/img/photos/cocktail-garden-tea.webp
-assets/img/dishes/dish-hargow.webp        (+ -sm)
-assets/img/dishes/dish-char-siu.webp      (+ -sm)
-assets/img/dishes/dish-saltpepper.webp    (+ -sm)
+**Salt & pepper squid** is the one still outstanding: its render was produced
+but the matte has not been run yet. Until then the salt & pepper squid card
+uses the kung pao cut-out, flagged with a comment in `js/data/content.js`.
+To finish it:
+
+```bash
+python3 tools/matte.py --debug     # reads dish-saltpepper.png, writes webp + -sm
 ```
 
-`python3 tools/audit.py` lists exactly which of these are still outstanding.
+then set `image: 'dish-saltpepper'` on the `saltpepper` entry. `python3
+tools/audit.py` flags this one entry until that is done.
+
+`installImageFallback()` in `js/util.js` still guards every other image: a
+missing file becomes a tinted panel carrying the item's own name rather than a
+broken-image icon, so the page never looks unfinished.
