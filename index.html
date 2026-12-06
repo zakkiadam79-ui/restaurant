@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wok — an evening of Chinese cooking and cocktails by the sea</title>
+<meta name="description" content="The Wok is a Chinese kitchen and cocktail bar on the sea wall at Fort Kochi. Hand-folded dim sum, wok hei at full flame, Cantonese roast, island cocktails and a terrace built for sunset. Book a table.">
+<meta name="theme-color" content="#8c1526">
+<link rel="canonical" href="https://thewok.example/">
+<meta property="og:title" content="The Wok — Chinese Kitchen by the Sea">
+<meta property="og:description" content="Dim sum folded by hand, wok hei at full flame, cocktails on the sea wall. Book a table at The Wok, Fort Kochi.">
+<meta property="og:type" content="restaurant">
+<meta property="og:image" content="assets/img/photos/terrace-sunset.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/favicon.svg">
+
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/noto-serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "The Wok",
+  "description": "Chinese kitchen and cocktail bar by the sea.",
+  "servesCuisine": ["Chinese", "Sichuan", "Cantonese"],
+  "priceRange": "₹₹₹",
+  "telephone": "+91-484-221-0088",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Cedar Point, Marine Drive",
+    "addressLocality": "Fort Kochi",
+    "postalCode": "682001",
+    "addressCountry": "IN"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday"], "opens": "12:00", "closes": "23:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "12:00", "closes": "00:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday"], "opens": "12:00", "closes": "23:00" }
+  ],
+  "acceptsReservations": "True"
+}
+</script>
+</head>
+
+<body>
+<a class="skip" href="#menu">Skip to the menu</a>
+
+<!-- ============================================================ NAV -->
+<header class="nav" id="nav" data-nav>
+  <div class="nav__inner">
+    <a class="brand" href="#home" aria-label="The Wok, home">
+      <span class="brand__badge" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="presentation">
+          <path d="M23 6c-3 5 3 6 0 11s-5 5-2 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M31 8c-2 4 2 5 0 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M12 24h24l-2.4 12.6a4 4 0 0 1-3.9 3.4H18.3a4 4 0 0 1-3.9-3.4Z" fill="currentColor"/>
+          <path d="M9 22h30" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand__word">
+        <span class="brand__the">the</span>
+        <span class="brand__wok">Wok</span>
+      </span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#home" data-nav-link="home" class="is-active">Home</a>
+      <a href="#cocktails" data-nav-link="cocktails">Cocktails</a>
+      <a href="#menu" data-nav-link="menu">Menu</a>
+      <a href="#kitchen" data-nav-link="kitchen">Kitchen</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a class="btn btn--ghost btn--sm" href="#book" data-venue-open>Book in 3D</a>
+      <a class="btn btn--gold btn--sm" href="#book">
+        <span>Book a table</span>
+        <span class="btn__dot" aria-hidden="true">
+          <svg viewBox="0 0 16 16" role="presentation"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+      <button class="nav__burger" type="button" aria-label="Open menu" aria-expanded="false" data-burger>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="nav__sheet" data-nav-sheet hidden>
+    <nav aria-label="Sections">
+      <a href="#home">Home</a>
+      <a href="#table">Set your own table</a>
+      <a href="#kitchen">Kitchen</a>
+      <a href="#dining">Dining</a>
+      <a href="#cocktails">Cocktails</a>
+      <a href="#offers">Offers</a>
+      <a href="#menu">The menu</a>
+      <a href="#nights">At the bar</a>
+      <a href="#book">Book a table</a>
+      <a href="#visit">Find us</a>
+    </nav>
+    <div class="nav__sheet-foot">
+      <a href="tel:+914842210088">+91 484 221 0088</a>
+      <span>Marine Drive · Fort Kochi</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- =========================================================== HERO -->
+<section class="hero" id="home" data-hero>
+  <div class="hero__stage" aria-hidden="true">
+    <div class="hero__table" data-table>
+      <div class="hero__linen"></div>
+      <svg class="hero__ring-text" viewBox="0 0 1000 1000" aria-hidden="true">
+        <defs><path id="heroArc" d="M500,500 m-392,0 a392,392 0 1,1 784,0 a392,392 0 1,1 -784,0"/></defs>
+        <text><textPath href="#heroArc" startOffset="0">SEA · FIRE &amp; SMOKE · THE WOK · SEA · FIRE &amp; SMOKE · THE WOK · </textPath></text>
+      </svg>
+      <div class="hero__plates" data-plates></div>
+    </div>
+  </div>
+  <div class="hero__sprites" data-sprites aria-hidden="true"></div>
+  <div class="hero__veil" aria-hidden="true"></div>
+
+  <div class="hero__content">
+    <p class="eyebrow eyebrow--rule">
+      <span class="hero__cn" aria-hidden="true">镬<br>气</span>
+      <span>The Wok · Chinese kitchen<br>by the sea</span>
+    </p>
+
+    <p class="hero__meta">
+      <span data-hero-index>01 / 08</span>
+      <span class="hero__meta-rule" aria-hidden="true"></span>
+      <span data-hero-tag>Signature</span>
+    </p>
+
+    <h1 class="hero__title" data-hero-title>Kung Pao<br><em>Prawns</em></h1>
+    <p class="hero__desc" data-hero-desc>Tiger prawns tossed at full flame with dried chillies, cashews and numbing Sichuan pepper.</p>
+
+    <div class="hero__row">
+      <p class="price price--xl"><span class="price__icon" aria-hidden="true"></span><span data-hero-price>₹895</span></p>
+      <button class="btn btn--white" type="button" data-hero-view>
+        <span>View the dish</span>
+        <span class="btn__dot btn__dot--ink" aria-hidden="true">
+          <svg viewBox="0 0 16 16" role="presentation"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+    </div>
+
+    <div class="hero__controls">
+      <button class="round-btn" type="button" data-hero-prev aria-label="Previous dish">
+        <svg viewBox="0 0 20 20" role="presentation"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="hero__dots" data-hero-dots role="tablist" aria-label="Signature dishes"></div>
+      <button class="round-btn" type="button" data-hero-next aria-label="Next dish">
+        <svg viewBox="0 0 20 20" role="presentation"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <p class="hero__hint"><span class="hero__hint-dot" aria-hidden="true"></span>Drag the table · tap a dish to see what’s inside</p>
+  </div>
+
+  <p class="open-pill" data-open-pill hidden>
+    <span class="open-pill__dot" aria-hidden="true"></span>
+    <span data-open-text>Open now · until 23:30</span>
+  </p>
+
+  <div class="hero__dish-panel" data-dish-panel hidden role="dialog" aria-label="Dish details">
+    <button type="button" class="hero__dish-close" data-dish-close aria-label="Close dish details">×</button>
+    <div class="hero__dish-inner">
+      <img data-dish-img alt="" width="600" height="600">
+      <div>
+        <p class="eyebrow" data-dish-tag>Signature</p>
+        <h3 data-dish-name></h3>
+        <p data-dish-long></p>
+        <dl class="hero__dish-facts">
+          <div><dt>Chapter</dt><dd data-dish-chapter></dd></div>
+          <div><dt>Heat</dt><dd data-dish-heat></dd></div>
+          <div><dt>Diet</dt><dd data-dish-diet></dd></div>
+        </dl>
+        <a class="btn btn--gold" href="#book" data-dish-book>Book a table</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ SET YOUR OWN TABLE -->
+<section class="section section--cream board" id="table" data-table-section>
+  <div class="section__head board__head">
+    <p class="eyebrow eyebrow--rule">Build your table</p>
+    <h2 class="display">Set your<br>own table</h2>
+    <p class="section__lead">Tap a dish to put it on the table. We will carry the order into your booking and cook it for the minute you sit down.</p>
+  </div>
+
+  <div class="board__grid">
+    <div class="board__table-wrap">
+      <div class="board__platter" data-order-platter aria-label="Your table so far">
+        <div class="board__platter-linen"></div>
+        <div class="board__slots" data-order-slots></div>
+        <p class="board__empty" data-order-empty><span>Your table is set.</span> Add a dish to begin.</p>
+      </div>
+      <p class="board__legend"><span aria-hidden="true">✦</span> Eight seats · one shared table · add twice for a second plate</p>
+    </div>
+
+    <div class="board__menu">
+      <div class="tabs" role="tablist" aria-label="Menu categories" data-board-tabs></div>
+      <ul class="dish-list" data-board-list></ul>
+    </div>
+
+    <aside class="ticket" data-ticket aria-live="polite">
+      <div class="ticket__head">
+        <p class="ticket__kicker" data-ticket-count>0 items</p>
+        <h3>Your table</h3>
+        <button type="button" class="ticket__clear" data-ticket-clear>Clear table</button>
+      </div>
+      <ul class="ticket__lines" data-ticket-lines></ul>
+      <p class="ticket__empty" data-ticket-empty>Nothing on the table yet. Start with the xiao long bao.</p>
+      <div class="ticket__total">
+        <span>Total</span>
+        <strong data-ticket-total>₹0</strong>
+      </div>
+      <a class="btn btn--gold btn--block" href="#book" data-ticket-order>
+        <span>Order with my booking</span>
+        <span class="btn__dot" aria-hidden="true">
+          <svg viewBox="0 0 16 16" role="presentation"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+      <p class="ticket__note">Pre-orders are cooked to the minute you sit down.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ========================================================= KITCHEN -->
+<section class="kitchen" id="kitchen" data-kitchen>
+  <div class="kitchen__hero">
+    <video class="kitchen__video" data-lazy-video muted loop playsinline preload="none"
+           poster="assets/img/photos/wok-fire.jpg" data-src="assets/video/wok.mp4" data-src-sm="assets/video/wok-540.mp4"
+           aria-label="The wok station at full flame"></video>
+    <div class="kitchen__scrim" aria-hidden="true"></div>
+    <div class="kitchen__copy">
+      <p class="eyebrow eyebrow--rule eyebrow--cream">The kitchen</p>
+      <h2 class="display display--tight">Clean flavours, fierce fire,<br><em>honest ingredients</em></h2>
+      <p>No clutter, no shortcuts. A seasoned wok, a hot flame, and ingredients that speak for themselves — filmed live on our line.</p>
+      <div class="kitchen__actions">
+        <a class="btn btn--ghost btn--cream" href="#menu">
+          <span>See the menu</span>
+          <span class="btn__dot btn__dot--gold" aria-hidden="true">
+            <svg viewBox="0 0 16 16" role="presentation"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </div>
+      <p class="kitchen__badge"><span>01</span> Full flame · live from the line</p>
+    </div>
+  </div>
+  <div class="combos" data-combos></div>
+</section>
+
+<!-- ========================================================== DINING -->
+<section class="section dining" id="dining">
+  <div class="section__head section__head--center">
+    <p class="eyebrow eyebrow--rule eyebrow--center">Food &amp; drinks</p>
+    <h2 class="display display--center">Dining at The Wok</h2>
+    <p class="section__lead section__lead--center">A concise kitchen menu: honest plates built around clean ingredients and careful fire.</p>
+  </div>
+  <div class="strips" data-strips></div>
+</section>
+
+<!-- ======================================================= COCKTAILS -->
+<section class="reel" id="cocktails" data-reel>
+  <div class="reel__pin">
+    <div class="ribbon" aria-hidden="true">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="ribbon__svg">
+        <text class="ribbon__text"><textPath href="#ribbonPath" startOffset="0"></textPath></text>
+      </svg>
+    </div>
+
+    <div class="reel__head">
+      <h2 class="reel__title">
+        <span class="reel__typed" data-typed>Wildly</span>
+        <span class="reel__static">Delicious.</span>
+      </h2>
+      <div class="reel__meta">
+        <p class="eyebrow eyebrow--rule">The bar</p>
+        <p>Eight cocktails, stirred and thrown behind the sea wall until half past midnight.</p>
+        <a class="btn btn--ghost btn--sm" href="#book">Book the bar</a>
+      </div>
+    </div>
+
+    <div class="reel__viewport">
+      <div class="reel__track" data-reel-track></div>
+    </div>
+
+    <div class="reel__foot">
+      <span class="reel__scroll">Scroll <i aria-hidden="true"></i></span>
+      <div class="reel__bar"><span data-reel-bar></span></div>
+      <span class="reel__count" data-reel-count>01 / 08</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================== OFFERS -->
+<section class="section offers" id="offers" aria-label="Offers">
+  <div class="slider" data-slider>
+    <div class="slider__track" data-slider-track></div>
+    <button class="slider__arrow slider__arrow--prev" type="button" data-slider-prev aria-label="Previous offer">
+      <svg viewBox="0 0 20 20" role="presentation"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="slider__arrow slider__arrow--next" type="button" data-slider-next aria-label="Next offer">
+      <svg viewBox="0 0 20 20" role="presentation"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="slider__dots" data-slider-dots role="tablist" aria-label="Offers"></div>
+  </div>
+</section>
+
+<!-- ============================================================ MENU -->
+<section class="section book" id="menu" data-book>
+  <div class="section__head section__head--center book__head">
+    <p class="eyebrow eyebrow--rule eyebrow--center">The menu</p>
+    <h2 class="display display--center">Open the <em>book</em></h2>
+  </div>
+
+  <div class="book__stage" data-book-stage>
+    <div class="book__shadow" aria-hidden="true"></div>
+    <div class="book__spread" data-book-spread>
+      <div class="book__leaves" data-book-leaves></div>
+    </div>
+  </div>
+
+  <div class="book__nav">
+    <button class="round-btn round-btn--crimson" type="button" data-book-prev aria-label="Previous chapter">
+      <svg viewBox="0 0 20 20" role="presentation"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="chips" data-book-chips role="tablist" aria-label="Menu chapters"></div>
+    <button class="round-btn round-btn--crimson" type="button" data-book-next aria-label="Next chapter">
+      <svg viewBox="0 0 20 20" role="presentation"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <p class="book__hint">Scroll to turn the pages · tap a chapter to jump</p>
+</section>
+
+<!-- ================================================== FIRE AND STEAM -->
+<div class="marquee-section" aria-hidden="true">
+  <div class="marquee marquee--outline"><span>Fire &amp; Steam · Wok Hei · Dim Sum · Fire &amp; Steam · Wok Hei · Dim Sum ·&nbsp;</span></div>
+</div>
+
+<section class="fs" data-fs aria-label="Fire and steam">
+  <div class="fs__frame">
+    <video class="fs__video fs__video--fire" data-lazy-video muted loop playsinline preload="none"
+           poster="assets/img/photos/wok-fire.jpg" data-src="assets/video/fire.mp4" data-src-sm="assets/video/fire-540.mp4" aria-hidden="true"></video>
+    <video class="fs__video fs__video--steam" data-lazy-video muted loop playsinline preload="none"
+           poster="assets/img/photos/dim-sum-service.jpg" data-src="assets/video/steam.mp4" data-src-sm="assets/video/steam-540.mp4" aria-hidden="true"></video>
+
+    <div class="fs__copy">
+      <p class="eyebrow eyebrow--cream">Two stations · one kitchen</p>
+      <h2 class="display">Two stations.<br><em>One kitchen.</em></h2>
+      <p>Watch both stations fire up from your table.</p>
+      <a class="btn btn--gold" href="#book">Book a reservation</a>
+    </div>
+
+    <div class="fs__card">
+      <p class="eyebrow eyebrow--cream">Tonight · from 6 pm</p>
+      <h3>Pick your seat in 3D</h3>
+      <button class="btn btn--ghost btn--cream btn--sm" type="button" data-venue-open>
+        <span>Explore the venue</span>
+        <span class="btn__dot btn__dot--gold" aria-hidden="true">
+          <svg viewBox="0 0 16 16" role="presentation"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+    </div>
+
+    <button class="fs__handle" type="button" data-fs-handle aria-label="Drag to wipe between fire and steam" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <span aria-hidden="true">⟵ ⟶</span>
+    </button>
+
+    <p class="fs__label fs__label--left"><span>02</span> Fire<em>Wok hei at 400°</em></p>
+    <p class="fs__label fs__label--right"><span>03</span> Steam<em>Bamboo, slow &amp; soft</em></p>
+  </div>
+</section>
+
+<div class="marquee-section" aria-hidden="true">
+  <div class="marquee"><span>Flame made food · Flame made food ·&nbsp;</span></div>
+</div>
+
+<!-- =========================================================== NIGHTS -->
+<section class="nights" id="nights">
+  <div class="nights__panel">
+    <div class="nights__head">
+      <p class="eyebrow eyebrow--gold">At the bar this week</p>
+      <h2 class="display display--cream">Every night has a mood.</h2>
+    </div>
+    <div class="nights__rail" data-nights-rail>
+      <div class="nights__row" data-nights-row></div>
+    </div>
+    <p class="nights__hint">Hover or tap a card to open its details</p>
+  </div>
+</section>
+
+<!-- ========================================================== BOOKING -->
+<section class="booking" id="book" data-booking>
+  <div class="booking__card">
+    <div class="booking__visual">
+      <img class="booking__photo" data-booking-photo src="assets/img/photos/terrace-sunset.jpg" alt="The terrace at sunset" width="900" height="1200">
+      <div class="booking__visual-grad" aria-hidden="true"></div>
+      <div class="booking__visual-copy">
+        <p class="eyebrow eyebrow--cream" data-book-eyebrow>Reservations</p>
+        <h2 class="display display--cream" data-book-title>Book a table.</h2>
+        <p data-book-body>Pick a day, a time and the seat you like. We confirm by phone within the hour.</p>
+      </div>
+      <div class="booking__zones" data-booking-zones></div>
+    </div>
+
+    <form class="booking__form" data-booking-form novalidate>
+      <div class="booking__field booking__field--days">
+        <div class="booking__label"><span>1</span> Pick a day</div>
+        <div class="daychips" data-days role="radiogroup" aria-label="Day"></div>
+      </div>
+
+      <div class="booking__field booking__field--times">
+        <div class="booking__label"><span>2</span> Pick a time</div>
+        <div class="timechips" data-times role="radiogroup" aria-label="Time"></div>
+      </div>
+
+      <div class="booking__field booking__field--guests">
+        <div class="booking__label"><span>3</span> Guests</div>
+        <div class="stepper">
+          <button type="button" data-guests-minus aria-label="One guest fewer">−</button>
+          <output data-guests-out aria-live="polite">2</output>
+          <button type="button" data-guests-plus aria-label="One guest more">+</button>
+          <span class="stepper__hint">up to 20</span>
+        </div>
+      </div>
+
+      <div class="booking__grid">
+        <label class="field">
+          <span>Name</span>
+          <input type="text" name="name" autocomplete="name" placeholder="Your name" required>
+        </label>
+        <label class="field">
+          <span>Phone</span>
+          <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+91" required>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Anything we should know? <i>Allergies, celebration, quiet corner</i></span>
+        <textarea name="notes" rows="2" placeholder="Optional"></textarea>
+      </label>
+
+      <div class="booking__summary" data-booking-summary>
+        <div class="booking__summary-top">
+          <p class="eyebrow">Your table</p>
+          <p class="booking__ref" data-booking-ref>#WOK—</p>
+        </div>
+        <ul class="booking__lines">
+          <li><span>Day</span><strong data-sum-day>—</strong></li>
+          <li><span>Time</span><strong data-sum-time>—</strong></li>
+          <li><span>Guests</span><strong data-sum-guests>—</strong></li>
+          <li><span>Seat</span><strong data-sum-zone>—</strong></li>
+        </ul>
+        <div class="booking__pre" data-sum-pre hidden>
+          <p><span>Pre-order</span><strong data-sum-pre-total>₹0</strong></p>
+          <p class="booking__pre-items" data-sum-pre-items></p>
+        </div>
+      </div>
+
+      <p class="booking__error" data-booking-error role="alert" hidden></p>
+
+      <div class="booking__actions">
+        <button class="btn btn--crimson btn--block" type="submit">
+          <span data-submit-label>Request my table</span>
+          <span class="btn__dot" aria-hidden="true">
+            <svg viewBox="0 0 16 16" role="presentation"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+        <button class="btn btn--outline btn--block" type="button" data-venue-open>Book in 3D view</button>
+      </div>
+      <p class="booking__note">Tables are held for 20 minutes. Groups of 9+ are confirmed by phone.</p>
+
+      <div class="booking__done" data-booking-done hidden>
+        <p class="booking__stamp">Requested</p>
+        <h3>Your table request is in.</h3>
+        <p data-booking-done-copy>We will call you to confirm.</p>
+        <div class="booking__done-actions">
+          <a class="btn btn--gold btn--sm" data-booking-call href="tel:+914842210088">Call to confirm</a>
+          <button class="btn btn--outline btn--sm" type="button" data-booking-ics>Add to calendar</button>
+          <button class="btn btn--outline btn--sm" type="button" data-booking-again>Book another table</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============================================================ VISIT -->
+<section class="visit" id="visit">
+  <div class="visit__grid">
+    <div class="visit__col">
+      <p class="eyebrow eyebrow--rule">Visit</p>
+      <h2 class="display">Find the<br><em>sea wall.</em></h2>
+      <address>
+        The Wok<br>
+        Cedar Point, Marine Drive<br>
+        Fort Kochi 682001
+      </address>
+      <p class="visit__links">
+        <a href="tel:+914842210088">+91 484 221 0088</a>
+        <a href="mailto:book@thewok.example">book@thewok.example</a>
+      </p>
+      <a class="btn btn--ghost btn--ink btn--sm" href="https://maps.google.com/?q=Fort+Kochi+Marine+Drive" target="_blank" rel="noopener">
+        <span>Open in maps</span>
+        <span class="btn__dot" aria-hidden="true">
+          <svg viewBox="0 0 16 16" role="presentation"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+    </div>
+
+    <div class="visit__col visit__hours">
+      <p class="eyebrow eyebrow--rule">Opening hours</p>
+      <ul data-hours></ul>
+      <p class="visit__hours-note">Kitchen closes 45 minutes before the doors. The bar keeps pouring.</p>
+    </div>
+
+    <div class="visit__col visit__faq">
+      <p class="eyebrow eyebrow--rule">Good to know</p>
+      <div data-faq></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================================================== FOOTER -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <p class="footer__word">The&nbsp;Wok</p>
+      <p>Chinese kitchen by the sea.<br>Est. 2019 · Fort Kochi</p>
+      <div class="footer__social">
+        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://maps.google.com/?q=Fort+Kochi" target="_blank" rel="noopener">Maps</a>
+        <a href="tel:+914842210088">Call</a>
+      </div>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <div>
+        <p class="footer__h">Explore</p>
+        <a href="#home">Home</a>
+        <a href="#table">Set your own table</a>
+        <a href="#menu">The menu</a>
+        <a href="#cocktails">Cocktails</a>
+      </div>
+      <div>
+        <p class="footer__h">Visit</p>
+        <a href="#book">Book a table</a>
+        <a href="#nights">At the bar</a>
+        <a href="#visit">Find us</a>
+        <a href="#offers">Offers</a>
+      </div>
+    </nav>
+    <div class="footer__cta">
+      <p class="eyebrow eyebrow--gold">Tonight</p>
+      <p class="footer__cta-line">Tables from 5:45 pm.<br>The terrace is first come.</p>
+      <a class="btn btn--gold" href="#book">
+        <span>Book a table</span>
+        <span class="btn__dot" aria-hidden="true">
+          <svg viewBox="0 0 16 16" role="presentation"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+  <div class="footer__legal">
+    <span>© <span data-year>2025</span> The Wok · Chinese Kitchen by the Sea</span>
+    <span>Portfolio case study · restaurant, people and prices are fictional</span>
+  </div>
+</footer>
+
+<!-- =========================================================== TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track" data-ticker></div>
+</div>
+
+<div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+
+<!-- ====================================================== VENUE 3D -->
+<div class="venue" data-venue hidden>
+  <div class="venue__backdrop" data-venue-close></div>
+  <div class="venue__dialog" role="dialog" aria-modal="true" aria-label="Explore the venue in 3D">
+    <header class="venue__head">
+      <div>
+        <p class="eyebrow">The venue</p>
+        <h2>Pick your seat.</h2>
+      </div>
+      <button class="venue__close" type="button" data-venue-close aria-label="Close venue">×</button>
+    </header>
+    <div class="venue__stage" data-venue-stage></div>
+    <p class="venue__hint">Drag to look around · tap a room to seat your table there</p>
+    <div class="venue__foot">
+      <span data-venue-chosen>No seat chosen yet</span>
+      <button class="btn btn--gold btn--sm" type="button" data-venue-confirm>Use this seat</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
