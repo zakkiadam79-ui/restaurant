@@ -6,7 +6,7 @@
    ========================================================================= */
 
 import {
-  BOOKING, BOOKING_COPY, ZONES, DISHES,
+  BRAND, BOOKING, BOOKING_COPY, ZONES, DISHES,
 } from './data/content.js';
 import { state, setBooking, orderCount, subscribe } from './store.js';
 import {
@@ -278,7 +278,7 @@ export function initBooking() {
       `DTEND;TZID=Asia/Karachi:${fmt(end)}`,
       `SUMMARY:Table at The Wok — ${payload.guests} guests`,
       `DESCRIPTION:${payload.ref} · ${payload.zone} · request pending confirmation`,
-      'LOCATION:Sea View Road, Clifton, Karachi 75600',
+      `LOCATION:${BRAND.address} (${BRAND.coordsDecimal})`,
       'END:VEVENT',
       'END:VCALENDAR',
     ].join('\r\n');

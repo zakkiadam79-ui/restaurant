@@ -41,7 +41,8 @@ DISPLAY = re.compile(
     r"\.brand__wok|\.brand__the|\.footer__word|\.chapter__cn|\.chapter__seal|"
     r"\.offer__title|\.offer__save b|\.marquee|\.reel__title|\.fs__label|"
     r"\.hero__title|\.chapter__title|\.entry|\.mitem__price|\.combo__now|"
-    r"\.ticket__total|\.cover__seal|\.d3__table)"
+    r"\.ticket__total|\.cover__seal|\.d3__table|\.owner__sig|\.owner__monogram span|"
+    r"\.owner__plate strong|\.owner__zoom|\.visit__map-pin strong)"
 )
 LABEL = re.compile(
     r"(eyebrow|dish-row__add|ticket__minus|chip|tag|badge|kicker|label|pill|meta|count|legend|ticker|nav__|offer__foot|offer__brand|"

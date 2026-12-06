@@ -35,7 +35,7 @@ export const dishImg = (name, small = false) =>
 
 export const photoImg = (name) => `assets/img/photos/${name}.webp`;
 
-/* ---- Karachi clock ---------------------------------------------------- */
+/* ---- Pakistan clock (PKT, UTC+5) -------------------------------------- */
 export function nowInPakistan(date = new Date()) {
   // 0..6 with 0 = Sunday, read in the restaurant's timezone (PKT)
   const parts = new Intl.DateTimeFormat('en-US', {
@@ -160,6 +160,7 @@ export function installImageFallback() {
     (e) => {
       const img = e.target;
       if (!(img instanceof HTMLImageElement)) return;
+      if (img.dataset.multiFallback) return;
       if (img.dataset.fallbackDone) return;
       img.dataset.fallbackDone = '1';
       const holder = img.closest(

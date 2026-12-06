@@ -230,6 +230,10 @@
   .booking__form { padding: 18px 16px 22px; }
   .booking__actions { grid-template-columns: 1fr; }
 
+  .owner__card { grid-template-columns: 1fr; gap: 24px; }
+  .owner__frame { max-height: 440px; max-width: 420px; margin-inline: auto; }
+  .owner__bio, .owner__highlights, .owner__foot { max-width: none; }
+
   .visit__grid { grid-template-columns: 1fr; gap: 30px; }
   .visit__faq { grid-column: auto; }
 
@@ -567,6 +571,21 @@
   .booking__done-actions { gap: 6px; }
   .booking__done-actions .btn { font-size: 9px; padding: 9px 10px 9px 14px; }
 
+  /* ------------------------------------------------------ founder */
+  .owner { padding-top: 24px; }
+  .owner__card { padding: 18px 16px 22px; border-radius: 22px; gap: 20px; }
+  .owner__card::before { inset: 8px; border-radius: 16px; }
+  .owner__frame { aspect-ratio: 4 / 4.6; max-height: 390px; border-radius: 16px; }
+  .owner__kicker { font-size: 20px; line-height: 1.2; margin-top: 10px; }
+  .owner__copy .display { font-size: clamp(32px, 9.4vw, 46px); }
+  .owner__bio { margin-top: 14px; gap: 10px; }
+  .owner__bio p { font-size: 14px; line-height: 1.6; }
+  .owner__highlights { grid-template-columns: 1fr; gap: 8px; padding: 12px 14px; margin-top: 16px; }
+  .owner__highlights li { flex-direction: row; justify-content: space-between; align-items: baseline; }
+  .owner__foot { margin-top: 18px; padding-top: 14px; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .owner__actions { width: 100%; }
+  .owner__actions .btn { flex: 1; justify-content: center; }
+
   /* -------------------------------------------------------- visit */
   .visit { padding: 40px var(--gutter) 46px; }
   .visit__grid { gap: 24px; }
@@ -577,6 +596,10 @@
   .visit__hours li em { font-size: 11.5px; }
   .faq-item summary { font-size: 13.5px; padding: 12px 24px; line-height: 1.4; padding-right: 26px; }
   .faq-item p { font-size: 12.5px; line-height: 1.55; }
+  .visit__map { margin-top: 26px; border-radius: 20px; }
+  .visit__map-frame-wrap { height: 240px; }
+  .visit__map-bar { padding: 14px 16px; flex-direction: column; align-items: stretch; gap: 12px; }
+  .visit__map-bar .btn { justify-content: center; }
 
   /* ------------------------------------------------------- footer */
   .footer { padding: 30px var(--gutter) calc(48px + 36px); }

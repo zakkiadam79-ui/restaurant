@@ -142,7 +142,7 @@ function coverPage() {
       <p class="cover__title">The Wok</p>
       <p class="cover__sub">Chinese kitchen by the sea</p>
       <span class="cover__rule"></span>
-      <p class="cover__foot">Menu · est. 2019 · Karachi</p>
+      <p class="cover__foot">Menu · est. 2019 · Mansehra</p>
       <span class="cover__open">Scroll to open</span>
     </div>`;
 }

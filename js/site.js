@@ -3,7 +3,7 @@
    ticker, the visit column, the footer year.
    ========================================================================= */
 
-import { TICKER, HOURS, FAQ, NAV } from './data/content.js';
+import { TICKER, HOURS, FAQ, NAV, OWNER } from './data/content.js';
 import { $, $$, nowInPakistan, prettyTime } from './util.js';
 
 export function initNav() {
@@ -96,11 +96,47 @@ export function initVisit() {
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 }
 
+export function initOwner() {
+  const section = $('[data-owner]');
+  if (!section || !OWNER) return;
+
+  const img = $('[data-owner-photo]', section);
+  const frame = $('[data-owner-frame]', section);
+  const bioEl = $('[data-owner-bio]', section);
+  const statsEl = $('[data-owner-highlights]', section);
+
+  if (bioEl && Array.isArray(OWNER.bio)) {
+    bioEl.innerHTML = OWNER.bio.map((p) => `<p>${p}</p>`).join('');
+  }
+  if (statsEl && Array.isArray(OWNER.highlights)) {
+    statsEl.innerHTML = OWNER.highlights
+      .map((h) => `<li><span>${h.label}</span><strong>${h.value}</strong></li>`)
+      .join('');
+  }
+
+  if (img && Array.isArray(OWNER.photoUrls) && OWNER.photoUrls.length) {
+    let idx = 0;
+    img.addEventListener('load', () => {
+      frame?.classList.remove('is-fallback');
+      frame?.classList.add('is-loaded');
+    });
+    img.addEventListener('error', () => {
+      idx += 1;
+      if (idx < OWNER.photoUrls.length) {
+        img.src = OWNER.photoUrls[idx];
+      } else {
+        frame?.classList.add('is-fallback');
+        img.setAttribute('aria-hidden', 'true');
+      }
+    });
+  }
+}
+
 /* sections fade in as they arrive */
 export function initReveal() {
   const targets = [
     '.section__head', '.board__grid', '.combo', '.strip', '.book__nav',
-    '.visit__col', '.footer__inner', '.kitchen__hero', '.night',
+    '.owner__card', '.visit__col', '.visit__map', '.footer__inner', '.kitchen__hero', '.night',
   ];
   targets.forEach((sel, i) => {
     $$(sel).forEach((el, n) => {

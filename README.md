@@ -80,7 +80,8 @@ fire & steam → every night has a mood → booking.
 | Nights | Endless tilted card strip, pause on hover, tap to open details |
 | Booking | 14 day chips with closed days disabled, real time slots per day, guests 1–20, 4 seat zones with photos, live ticket, validation, "Requested" stamp, `.ics` download |
 | Book in 3D | Draggable CSS-3D plan of the four rooms; the chosen room becomes the booking's seat |
-| Visit / footer | Hours with today marked, FAQ, address, phone/email/maps |
+| Founder & Owner | Editorial showcase for proprietor **Mahaz Sattar** with his Google Drive portrait (multi-endpoint fallback + monogram crest), quote, story and house pillars |
+| Visit / map / footer | Mansehra address (`85MH+9WV · Mansehra 21300, KPK`), pinned GPS coordinates (`34.333480, 73.179782`), embedded Google Map + direct link (`https://maps.app.goo.gl/kM62UpSf11uWXLHT8`), live hours with today marked, FAQ |
 
 Also: responsive at 1280 / 1080 / 1000 / 900 / 700 / 380 and landscape
 phones. On a phone the hero re-flows so the dish name, price and button come
@@ -95,10 +96,13 @@ it decodes.
 
 ## Decisions worth knowing
 
-- **Currency and location.** Prices are in Pakistani rupees and written
+- **Currency, location & owner.** Prices are in Pakistani rupees and written
   `Rs 1,690` throughout (cards, tickets, menu book, offers, booking
-  pre-order). The restaurant is set on Sea View Road, Clifton, Karachi, and
-  "open now" and the booking slots are computed in `Asia/Karachi`.
+  pre-order). The restaurant is founded and owned by **Mahaz Sattar** and
+  pinned in **Mansehra, Khyber Pakhtunkhwa** (`85MH+9WV`, coordinates
+  `34°20′00.5″N, 73°10′47.2″E` / `34.333480, 73.179782`), with an interactive
+  Google Maps embed and direct Maps link; "open now" and booking slots run on
+  Pakistan Standard Time (`Asia/Karachi`).
 - **No backend.** The repo describes a static site; nothing in it asks for a
   database. Bookings are validated client-side, saved locally, and the copy
   says the restaurant confirms by phone. Swapping in a POST to a real endpoint
@@ -137,13 +141,13 @@ body line-height ≥ 1.45, heading descender clearance, tracking not tighter tha
 −0.025em on body/headings, and no unguarded `nowrap` on multi-word text —
 0 problems, 0 notes.
 
-A jsdom run boots `js/main.js` and drives the page — 48 checks, all passing,
+A jsdom run boots `js/main.js` and drives the page — 53 checks, all passing,
 no console errors: component counts (8 plates, 5 tabs, 9 strips, 8 cocktails,
 3 offers, 7 leaves, 12 night cards, 14 day chips with closed days disabled),
 live order totals in `Rs`, ×n badges, hero paging, the dish panel, booking
 validation then success, the pre-order riding into the booking ticket, the 3D
-seat picker handing its seat to the booking, the offer slider, and Clifton
-Karachi / `+92` contact details.
+seat picker handing its seat to the booking, the offer slider, founder Mahaz
+Sattar's showcase, and Mansehra coordinates / Google Maps / `+92` contact details.
 
 Known limit: no browser could be installed in the build sandbox (Chromium,
 Playwright, pyppeteer and the Debian mirrors were all unreachable), so the

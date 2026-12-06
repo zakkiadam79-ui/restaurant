@@ -3,7 +3,7 @@
    file only boots them in an order that respects the layout dependencies.
    ========================================================================= */
 
-import { initNav, initTicker, initVisit, initReveal, initPolishes } from './site.js';
+import { initNav, initTicker, initOwner, initVisit, initReveal, initPolishes } from './site.js';
 import { initHero } from './hero.js';
 import { initBoard } from './board.js';
 import { initKitchen, initDining, initReel, initOffers, initNights, initSectionLinks } from './content-sections.js';
@@ -29,6 +29,7 @@ function boot() {
   initNights();
   initBooking();
   initVenue();
+  initOwner();
   initVisit();
   initLazyVideos();
 
