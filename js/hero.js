@@ -1,7 +1,7 @@
 /* =========================================================================
    Hero — a round table seen from above. It turns to each signature dish,
-   with arrows, a drag, keyboard dots, a painted plate ring and ingredients
-   that fly out when a dish is opened.
+   with arrows, a drag, keyboard dots, and ingredients that fly out when a
+   dish is opened.
    ========================================================================= */
 
 import { SIGNATURE } from './data/content.js';
@@ -45,9 +45,6 @@ export function initHero() {
     plate.style.setProperty('--a', `${i * STEP}deg`);
     plate.dataset.dish = dish.id;
 
-    const ring = document.createElement('div');
-    ring.className = 'plate__ring';
-
     const img = document.createElement('img');
     img.className = 'plate__img';
     img.alt = dish.name;
@@ -65,7 +62,7 @@ export function initHero() {
     };
     big.src = dishImg(dish.image);
 
-    plate.append(ring, img);
+    plate.append(img);
     platesWrap.append(plate);
   });
 

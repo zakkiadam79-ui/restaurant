@@ -281,7 +281,6 @@
   .hero__table { width: min(84vw, 330px); }
   .hero__ring-text { font-size: 30px; }
   .plate__img { width: 33%; top: 1%; }
-  .plate__ring { width: 45%; }
   .hero__controls { gap: 10px; max-width: none; }
   .round-btn { width: 38px; height: 38px; }
   .round-btn svg { width: 14px; height: 14px; }

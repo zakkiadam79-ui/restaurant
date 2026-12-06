@@ -40,6 +40,8 @@
   will-change: transform;
 }
 .hero__table.is-dragging { cursor: grabbing; }
+.hero__table:focus,
+.hero__table:focus-visible { outline: none; }
 
 .hero__linen {
   position: absolute;
@@ -101,25 +103,6 @@
 }
 
 .plate.is-active .plate__img { scale: 1.14; filter: drop-shadow(0 26px 40px rgba(70, 40, 20, .5)); }
-.plate.is-active .plate__img::after { content: ''; }
-
-/* the painted brush ring under the active dish */
-.plate__ring {
-  position: absolute;
-  left: 50%;
-  top: 3.5%;
-  width: 40%;
-  aspect-ratio: 1;
-  transform: translate(-50%, 3%) rotate(calc(-1 * (var(--a) + var(--rot, 0deg))));
-  border-radius: 50%;
-  opacity: 0;
-  transition: opacity .5s var(--ease);
-  background:
-    radial-gradient(circle, transparent 56%, rgba(214, 74, 34, .55) 57%, rgba(214, 74, 34, .18) 66%, transparent 72%);
-  filter: blur(1px);
-  pointer-events: none;
-}
-.plate.is-active .plate__ring { opacity: 1; }
 
 /* loose ingredients that fly out when a dish is opened */
 .hero__sprites {

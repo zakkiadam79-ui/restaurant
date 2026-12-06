@@ -69,7 +69,7 @@ fire & steam → every night has a mood → booking.
 
 | Section | Interaction |
 |---|---|
-| Hero | 8 signature dishes on a round table; arrows, drag-to-spin with snap, keyboard, painted plate ring, ingredient sprites on "view the dish", real open/closed pill |
+| Hero | 8 signature dishes on a round table; arrows, drag-to-spin with snap, keyboard, ingredient sprites on "view the dish", real open/closed pill |
 | Set your own table | 5 tabs, 16 dishes, plates drop onto the next free seat, ×n badges, live Rs total, sticky ticket, carries into the booking form |
 | Kitchen | Video hero, 4 combo cards with rating, crossed-out price and saving |
 | Dining | 9 strips that open on hover (laptop), tap, or scroll (phone) |
