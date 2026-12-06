@@ -2,7 +2,7 @@
    THE WOK — single content file
    Every dish, price, cocktail, night, offer, opening hour and seat zone
    lives here. Sections read from it; no layout file needs editing to change
-   a price.  Currency: INR (₹).
+   a price.  Currency: PKR (Rs).
    ========================================================================= */
 
 export const BRAND = {
@@ -10,16 +10,19 @@ export const BRAND = {
   wordmark: 'THE WOK',
   tagline: 'Chinese Kitchen by the Sea',
   line: 'The Wok · Chinese Kitchen by the Sea',
+  city: 'Karachi',
+  region: 'Sindh',
+  postal: '75600',
   chars: '镬气',
   charsLabel: 'wok hei',
-  address: 'The Wok, Cedar Point, Marine Drive, Fort Kochi 682001',
-  shortAddress: 'Marine Drive · Fort Kochi',
-  phone: '+91 484 221 0088',
-  phoneHref: '+914842210088',
+  address: 'The Wok, Sea View Road, Clifton, Karachi 75600',
+  shortAddress: 'Sea View · Clifton, Karachi',
+  phone: '+92 21 3583 0088',
+  phoneHref: '+922135830088',
   email: 'book@thewok.example',
   instagram: 'https://instagram.com/',
-  mapUrl: 'https://maps.google.com/?q=Fort+Kochi+Marine+Drive',
-  currency: '₹',
+  mapUrl: 'https://maps.google.com/?q=Sea+View+Road+Clifton+Karachi',
+  currency: 'Rs',
 };
 
 /* Opening hours — 0 = Sunday … 6 = Saturday. `closed: true` disables the day
@@ -443,7 +446,7 @@ export const OFFERS = [
     title2: 'Tasting',
     when: 'Tuesday to Sunday, from 7 pm',
     save: 20,
-    footA: '₹6,450',
+    footA: 'Rs 6,450',
     footALabel: 'Per guest · tea pairing',
     footB: 'THE WOK',
     image: 'dish-duck',

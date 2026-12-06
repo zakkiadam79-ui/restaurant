@@ -4,7 +4,7 @@
    ========================================================================= */
 
 import { TICKER, HOURS, FAQ, NAV } from './data/content.js';
-import { $, $$, nowInIndia, prettyTime } from './util.js';
+import { $, $$, nowInPakistan, prettyTime } from './util.js';
 
 export function initNav() {
   const nav = $('[data-nav]');
@@ -69,7 +69,7 @@ export function initTicker() {
 export function initVisit() {
   const hoursEl = $('[data-hours]');
   const faqEl = $('[data-faq]');
-  const now = nowInIndia();
+  const now = nowInPakistan();
 
   if (hoursEl) {
     const order = [1, 2, 3, 4, 5, 6, 0]; // Monday first, the way the door list reads

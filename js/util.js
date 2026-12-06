@@ -1,5 +1,5 @@
 /* =========================================================================
-   Utilities — DOM helpers, money, Indian-time opening hours, dates
+   Utilities — DOM helpers, money, Pakistan-time opening hours, dates
    ========================================================================= */
 
 import { HOURS, BOOKING } from './data/content.js';
@@ -7,14 +7,22 @@ import { HOURS, BOOKING } from './data/content.js';
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-export const TZ = 'Asia/Kolkata';
+export const TZ = 'Asia/Karachi';
 
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const wrap = (n, max) => ((n % max) + max) % max;
 
+/* Prices are in Pakistani rupees and written "Rs 1,690" everywhere on the
+   page; the grouped digits are what both the cards and the ticket show. */
 export const money = (n) =>
-  '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+  'Rs ' + Number(n || 0).toLocaleString('en-PK', { maximumFractionDigits: 0 });
+
+export const amount = (n) =>
+  Number(n || 0).toLocaleString('en-PK', { maximumFractionDigits: 0 });
+
+/* for the big totals, where "Rs" should sit small beside the number */
+export const moneyHTML = (n) => `<small>Rs</small> ${amount(n)}`;
 
 export const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,9 +35,9 @@ export const dishImg = (name, small = false) =>
 
 export const photoImg = (name) => `assets/img/photos/${name}.webp`;
 
-/* ---- Indian clock ----------------------------------------------------- */
-export function nowInIndia(date = new Date()) {
-  // 0..6 with 0 = Sunday, read in the restaurant's timezone
+/* ---- Karachi clock ---------------------------------------------------- */
+export function nowInPakistan(date = new Date()) {
+  // 0..6 with 0 = Sunday, read in the restaurant's timezone (PKT)
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: TZ,
     hour12: false,
@@ -73,7 +81,7 @@ export const prettyTime = (hhmm) => {
 export const hoursFor = (dayIndex) => HOURS.find((h) => h.day === dayIndex);
 
 /* Open now / closed, reading the real opening hours. */
-export function openStatus(now = nowInIndia()) {
+export function openStatus(now = nowInPakistan()) {
   const today = hoursFor(now.day);
   const yesterday = hoursFor((now.day + 6) % 7);
   const fmt = (m) => fromMinutes(m);
@@ -102,7 +110,7 @@ export function openStatus(now = nowInIndia()) {
 }
 
 /* ---- booking dates ---------------------------------------------------- */
-export function bookingDays(count = 14, now = nowInIndia()) {
+export function bookingDays(count = 14, now = nowInPakistan()) {
   const out = [];
   for (let i = 0; i < count; i += 1) {
     const d = new Date(now.date);
@@ -128,7 +136,7 @@ export function bookingDays(count = 14, now = nowInIndia()) {
 
 /* Slots for a given day; on today we hide times that have already gone,
    plus the 45 minute last-seating buffer. */
-export function slotsFor(day, now = nowInIndia()) {
+export function slotsFor(day, now = nowInPakistan()) {
   if (!day || day.closed) return [];
   const start = toMinutes(day.open);
   let end = toMinutes(day.close);

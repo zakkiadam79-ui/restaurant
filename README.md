@@ -70,7 +70,7 @@ fire & steam → every night has a mood → booking.
 | Section | Interaction |
 |---|---|
 | Hero | 8 signature dishes on a round table; arrows, drag-to-spin with snap, keyboard, painted plate ring, ingredient sprites on "view the dish", real open/closed pill |
-| Set your own table | 5 tabs, 16 dishes, plates drop onto the next free seat, ×n badges, live ₹ total, sticky ticket, carries into the booking form |
+| Set your own table | 5 tabs, 16 dishes, plates drop onto the next free seat, ×n badges, live Rs total, sticky ticket, carries into the booking form |
 | Kitchen | Video hero, 4 combo cards with rating, crossed-out price and saving |
 | Dining | 9 strips that open on hover (laptop), tap, or scroll (phone) |
 | Cocktail reel | Pinned section, vertical scroll → horizontal cards, cards tilt with speed, progress bar and 01 / 08 counter, jelly ribbon of names, typing headline |
@@ -82,14 +82,23 @@ fire & steam → every night has a mood → booking.
 | Book in 3D | Draggable CSS-3D plan of the four rooms; the chosen room becomes the booking's seat |
 | Visit / footer | Hours with today marked, FAQ, address, phone/email/maps |
 
-Also: responsive at 1280 / 1080 / 900 / 700 / 380 and landscape phones, skip
-link, focus styles, `prefers-reduced-motion` support, `schema.org` Restaurant
+Also: responsive at 1280 / 1080 / 1000 / 900 / 700 / 380 and landscape
+phones. On a phone the hero re-flows so the dish name, price and button come
+first and the rotating table sits under them; the nav collapses to a burger at
+1000px, the order ticket stacks under the dish list, the booking card shows a
+short photo cover with just its title, and the menu book, offers, fire/steam and
+night cards each get their own phone layout. Laptop rules are untouched.
+Skip link, focus styles, `prefers-reduced-motion` support, `schema.org` Restaurant
 data, lazy videos (smaller 540p file on phones or data-saver), self-hosted
 fonts, and dish images loaded small-first then swapped for the large file after
 it decodes.
 
 ## Decisions worth knowing
 
+- **Currency and location.** Prices are in Pakistani rupees and written
+  `Rs 1,690` throughout (cards, tickets, menu book, offers, booking
+  pre-order). The restaurant is set on Sea View Road, Clifton, Karachi, and
+  "open now" and the booking slots are computed in `Asia/Karachi`.
 - **No backend.** The repo describes a static site; nothing in it asks for a
   database. Bookings are validated client-side, saved locally, and the copy
   says the restaurant confirms by phone. Swapping in a POST to a real endpoint

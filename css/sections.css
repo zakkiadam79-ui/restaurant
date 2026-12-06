@@ -711,7 +711,11 @@
   letter-spacing: -.03em;
   color: var(--crimson);
   line-height: 1;
+  display: inline-flex;
+  align-items: baseline;
+  gap: .3em;
 }
+.ticket__total small { font-size: .44em; color: var(--crimson); opacity: .72; }
 
 .ticket .btn { margin: 12px 20px 0; width: calc(100% - 40px); }
 .ticket__note {

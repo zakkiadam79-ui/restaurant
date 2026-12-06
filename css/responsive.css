@@ -61,33 +61,62 @@
   .footer__cta { grid-column: 1 / -1; }
 }
 
+/* --------------------------------------------------- tablets 1000 --- */
+@media (max-width: 1000px) {
+  /* the four links plus two buttons do not fit under 1000px, so the
+     sheet takes over here rather than only on phones */
+  .nav__links { display: none; }
+  .nav__burger { display: block; }
+  .nav__actions { margin-left: auto; }
+}
+
 /* ------------------------------------------------ small tablets 900 - */
 @media (max-width: 900px) {
-  .nav__links--hide { display: none; }
 
-  /* the hero becomes a vertical composition */
+  /* The hero is rebuilt as a vertical story: the dish name and its price
+     first, the table it comes from underneath, then the arrows. The
+     content wrapper dissolves (display: contents) so each line can take its
+     own place in the column. */
   .hero {
     min-height: auto;
-    padding: calc(var(--nav-h) + 26px) var(--gutter) clamp(60px, 12vw, 90px);
+    padding: calc(var(--nav-h) + 22px) var(--gutter) clamp(56px, 10vw, 84px);
     flex-direction: column;
     align-items: stretch;
+    gap: clamp(10px, 2.6vw, 16px);
   }
-  .hero__stage { position: relative; inset: auto; margin-top: 18px; }
+  .hero__content {
+    display: contents;
+  }
+  .hero__content > .eyebrow { order: 1; }
+  .hero__meta { order: 2; }
+  .hero__title { order: 3; width: 100%; font-size: clamp(44px, 11.4vw, 88px); }
+  .hero__desc { order: 4; width: 100%; max-width: 44ch; }
+  .hero__row { order: 5; margin-top: 2px; }
+  .hero__stage {
+    order: 6;
+    position: relative;
+    inset: auto;
+    display: grid;
+    place-items: center;
+    margin-top: clamp(6px, 2vw, 14px);
+  }
   .hero__table {
     position: relative;
-    top: auto; right: auto;
+    top: auto;
+    right: auto;
     transform: rotate(var(--rot)) scale(1);
-    width: min(100%, 560px);
+    width: min(88vw, 400px);
     margin: 0 auto;
   }
-  .hero__stage { display: grid; place-items: center; }
+  .hero__controls { order: 7; width: 100%; max-width: none; margin-top: 4px; }
+  .hero__hint { order: 8; }
   .hero__sprites { display: none; }
-  .hero__veil { background: linear-gradient(0deg, rgba(34, 15, 12, .88) 0%, rgba(38, 17, 13, .5) 30%, transparent 65%); }
-  .hero__content { width: 100%; gap: 14px; }
-  .hero__title { font-size: clamp(46px, 12vw, 92px); }
-  .hero__desc { max-width: 46ch; }
-  .hero__controls { width: 100%; }
-  .open-pill { position: static; margin-top: 14px; align-self: flex-start; }
+  .hero__veil {
+    background:
+      radial-gradient(90% 60% at 50% 78%, rgba(120, 60, 24, .38), transparent 70%),
+      linear-gradient(0deg, rgba(30, 13, 10, .5) 0%, transparent 42%);
+  }
+  .open-pill { order: 9; position: static; margin-top: 10px; align-self: flex-start; }
 
   .kitchen__hero { min-height: 420px; border-radius: var(--radius); }
   .kitchen__copy { padding: 24px; }
@@ -209,166 +238,371 @@
 
 /* ------------------------------------------------------- phones 700 - */
 @media (max-width: 700px) {
-  :root { --gutter: 16px; --nav-h: 62px; }
+  :root { --gutter: 14px; --nav-h: 60px; }
 
+  body { font-size: 15px; }
+  .display { font-size: clamp(31px, 9.2vw, 52px); }
+  .section { padding-block: clamp(44px, 11vw, 64px); }
+  .section__lead { font-size: 14px; margin-top: 12px; }
+
+  /* ---------------------------------------------------------- nav */
   .nav { inset: 8px 0 auto; }
-  .nav__inner { padding: 6px 8px 6px 10px; gap: 6px; }
+  .nav__inner { padding: 6px 7px 6px 10px; gap: 6px; }
   .nav__links { display: none; }
   .nav__actions { margin-left: auto; gap: 6px; }
   .nav__actions .btn--ghost { display: none; }
-  .nav__actions .btn--gold span:first-child { font-size: 10px; }
-  .nav__actions .btn--gold { padding: 10px 10px 10px 14px; }
-  .nav__burger { display: block; }
-  .brand__badge { width: 34px; height: 34px; }
-  .brand__badge svg { width: 20px; height: 20px; }
-  .brand__wok { font-size: 18px; }
-  .brand__the { font-size: 12px; }
+  .nav__actions .btn--gold { padding: 9px 9px 9px 13px; gap: 7px; }
+  .nav__actions .btn--gold span:first-child { font-size: 9.5px; letter-spacing: .07em; }
+  .nav__actions .btn--gold .btn__dot { width: 18px; height: 18px; }
+  .nav__burger { display: block; width: 36px; height: 36px; }
+  .brand__badge { width: 32px; height: 32px; }
+  .brand__badge svg { width: 19px; height: 19px; }
+  .brand__wok { font-size: 17px; }
+  .brand__the { font-size: 11px; }
 
-  body { font-size: 15px; }
+  .nav__sheet { padding: calc(var(--nav-h) + 26px) var(--gutter) 26px; }
+  .nav__sheet nav a { font-size: clamp(22px, 6.6vw, 30px); line-height: 1.34; }
 
-  .display { font-size: clamp(32px, 9.4vw, 54px); }
+  /* --------------------------------------------------------- hero */
+  .hero { padding-top: calc(var(--nav-h) + 18px); gap: 9px; }
+  .hero__content > .eyebrow { font-size: 9px; letter-spacing: .1em; line-height: 1.6; max-width: none; }
+  .hero__cn { font-size: 17px; padding-right: 9px; }
+  .hero__meta { font-size: 8.5px; letter-spacing: .1em; gap: 8px; }
+  .hero__title { font-size: clamp(40px, 12.6vw, 62px); line-height: .86; }
+  .hero__desc { font-size: 13.5px; line-height: 1.5; }
+  .hero__row { gap: 12px; }
+  .price--xl { font-size: 27px; }
+  .btn--white { padding: 12px 12px 12px 18px; font-size: 10.5px; }
+  .hero__stage { margin-top: 2px; }
+  .hero__table { width: min(84vw, 330px); }
+  .hero__ring-text { font-size: 30px; }
+  .plate__img { width: 33%; top: 1%; }
+  .plate__ring { width: 45%; }
+  .hero__controls { gap: 10px; max-width: none; }
+  .round-btn { width: 38px; height: 38px; }
+  .round-btn svg { width: 14px; height: 14px; }
+  .hero__hint { font-size: 8.5px; letter-spacing: .1em; gap: 8px; }
+  .hero__hint-dot { width: 14px; height: 14px; }
+  .open-pill { font-size: 9px; padding: 7px 13px 7px 10px; }
+  .hero__dish-panel { padding: 16px; border-radius: 20px; max-height: 88svh; overflow-y: auto; }
+  .hero__dish-inner { grid-template-columns: 1fr; gap: 12px; text-align: left; }
+  .hero__dish-inner img { width: 112px; margin-inline: auto; }
+  .hero__dish-facts { gap: 14px; margin: 12px 0 14px; }
 
-  .hero { padding-top: calc(var(--nav-h) + 22px); }
-  .hero__content { gap: 12px; }
-  .hero__title { font-size: clamp(42px, 13.4vw, 70px); line-height: .88; }
-  .hero__desc { font-size: 14px; }
-  .hero__meta { font-size: 9px; letter-spacing: .12em; }
-  .hero__row { gap: 14px; }
-  .price--xl { font-size: 28px; }
-  .hero__controls { margin-top: 4px; }
-  .hero__hint { font-size: 9px; }
-  .hero__table { width: min(100%, 420px); }
-  .hero__ring-text { font-size: 34px; }
-  .plate__img { width: 31%; top: 2%; }
-  .hero__veil { background: linear-gradient(0deg, rgba(30, 13, 10, .9), rgba(34, 15, 12, .35) 42%, transparent 70%); }
-  .hero__dish-inner { grid-template-columns: 1fr; text-align: left; }
-  .hero__dish-inner img { width: 130px; margin-inline: auto; }
-  .hero__dish-panel { max-height: 86svh; overflow-y: auto; }
-
-  .board { padding-top: 44px; }
+  /* ------------------------------------------------ set your table */
+  .board { padding-top: 40px; }
+  .board__head .display { font-size: clamp(32px, 10.4vw, 48px); }
   .board__grid {
     grid-template-columns: 1fr;
     grid-template-areas: 'platter' 'menu' 'ticket';
-    gap: 18px;
+    gap: 16px;
+    margin-top: 20px;
   }
-  .board__table-wrap { max-width: 420px; margin: 0 auto; width: 100%; }
-  .board__legend { font-size: 9px; }
-  .dish-list { max-height: none; overflow: visible; mask-image: none; padding-right: 0; }
-  .dish-row { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; padding: 12px 0; }
-  .dish-row__thumb { width: 44px; height: 44px; }
-  .dish-row__add { grid-column: 3; grid-row: 1; justify-self: end; }
-  .dish-row__price { grid-column: 2; grid-row: 2; justify-self: start; margin-top: 2px; }
-  .dish-row__body { grid-column: 2; grid-row: 1; }
-  .dish-row__desc { -webkit-line-clamp: 2; font-size: 11.5px; }
-  .dish-row__name { font-size: 18px; }
-  .ticket { display: block; }
-  .ticket__head { border-radius: 18px 18px 0 0; }
-  .ticket__lines { max-height: 190px; }
-  .ticket__total, .ticket .btn, .ticket__note { grid-column: auto; grid-row: auto; }
-  .board__menu .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+  .board__table-wrap { max-width: min(100%, 360px); margin: 0 auto; width: 100%; }
+  .board__legend { font-size: 8.5px; margin-top: 12px; }
+  .board__empty span { font-size: 18px; }
+  .board__empty { font-size: 11.5px; padding: 16%; }
+
+  .board__menu .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    gap: 5px;
+  }
   .board__menu .tabs::-webkit-scrollbar { display: none; }
+  .board__menu .tabs .chip { font-size: 9px; padding: 7px 11px; }
 
-  .kitchen { padding-bottom: 30px; }
-  .kitchen__hero { min-height: 340px; }
-  .kitchen__copy .display { font-size: clamp(26px, 7.6vw, 40px); }
-  .kitchen__copy p { font-size: 13px; }
-  .kitchen__badge { margin-top: 18px; font-size: 9px; }
+  .dish-list { max-height: none; overflow: visible; mask-image: none; padding-right: 0; }
+  .dish-row {
+    grid-template-columns: 48px minmax(0, 1fr) 34px;
+    grid-template-areas: 'thumb body add' 'thumb price add';
+    gap: 2px 10px;
+    padding: 13px 0;
+    align-items: start;
+  }
+  .dish-row__thumb { grid-area: thumb; width: 48px; height: 48px; align-self: center; }
+  .dish-row__body { grid-area: body; }
+  .dish-row__price { grid-area: price; justify-self: start; margin-top: 1px; font-size: 14px; }
+  .dish-row__add { grid-area: add; align-self: center; width: 32px; height: 32px; }
+  .dish-row__name { font-size: 17px; }
+  .dish-row__desc { font-size: 11.5px; -webkit-line-clamp: 2; }
+
+  /* the ticket stacks under the list; its tear line is dropped */
+  .ticket { display: block; }
+  .ticket__head { border-radius: 16px 16px 0 0; padding: 15px 16px 18px; }
+  .ticket__head h3 { font-size: 24px; }
+  .ticket__clear { right: 16px; bottom: 14px; }
+  .ticket__lines { max-height: 210px; padding: 12px 16px 0; }
+  .ticket__empty { padding: 16px; }
+  .ticket__total { padding: 14px 16px 4px; }
+  .ticket__total strong { font-size: 28px; }
+  .ticket .btn { margin: 10px 16px 0; width: calc(100% - 32px); }
+  .ticket__note { padding: 9px 16px 16px; }
+
+  /* ------------------------------------------------------ kitchen */
+  .kitchen { padding: 0 var(--gutter) 26px; }
+  .kitchen__hero {
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+    border-radius: 18px;
+    align-items: flex-end;
+  }
+  .kitchen__scrim {
+    background:
+      linear-gradient(0deg, rgba(20, 10, 8, .96) 6%, rgba(20, 10, 8, .72) 44%, rgba(20, 10, 8, .12) 78%, transparent 100%);
+  }
+  .kitchen__copy { padding: 18px 18px 20px; max-width: none; }
+  .kitchen__copy .eyebrow { font-size: 8.5px; }
+  .kitchen__copy .display { font-size: clamp(24px, 7.2vw, 34px); margin-top: 8px; line-height: .96; }
+  .kitchen__copy p { font-size: 12.5px; margin-top: 10px; line-height: 1.5; }
+  .kitchen__actions { margin-top: 14px; }
+  .kitchen__badge { margin-top: 14px; font-size: 8.5px; letter-spacing: .12em; }
   .combos { grid-template-columns: 1fr; gap: 12px; padding: 0; margin-top: 14px; }
-  .combo__media { aspect-ratio: 1.9; }
   .combo { border-radius: 14px; }
+  .combo__media { aspect-ratio: 16 / 9; }
+  .combo__body { padding: 11px 13px 13px; }
+  .combo__name { font-size: 18px; }
+  .combo__items { font-size: 11px; margin-top: 4px; }
+  .combo__foot { margin-top: 10px; padding-top: 9px; }
+  .combo__now { font-size: 16px; }
+  .combo__was { font-size: 10px; }
+  .combo__save { font-size: 8px; padding: 3px 5px; }
 
+  /* ------------------------------------------------------- dining */
   .dining { padding-inline: var(--gutter); }
-  .strips { margin-top: 22px; }
+  .strips { margin-top: 20px; gap: 7px; }
+  .strip { height: 56px; }
+  .strip__label { font-size: 9.5px; letter-spacing: .14em; left: 14px; }
+  .strip.is-open { height: clamp(240px, 58vw, 330px); }
+  .strip__copy { left: 14px; right: 14px; bottom: 16px; }
+  .strip__kicker { font-size: 14px; }
+  .strip__title { font-size: clamp(24px, 8vw, 32px); }
+  .strip__text { font-size: 11.5px; margin-top: 8px; line-height: 1.45; }
 
-  .ribbon { height: 54px; }
-  .ribbon__text { font-size: 19px; letter-spacing: .18em; }
-  .reel__pin { padding-top: 26px; }
-  .reel__title { font-size: clamp(34px, 10.4vw, 54px); }
-  .reel__meta { gap: 8px; }
-  .cocktail { width: 72vw; }
-  .cocktail__num { font-size: 40px; top: -20px; }
-  .reel__foot { gap: 10px; }
+  /* ---------------------------------------------------- cocktails */
+  .ribbon { height: 50px; }
+  .ribbon__text { font-size: 17px; letter-spacing: .16em; }
+  .reel__pin { padding: 22px 0 34px; gap: 12px; }
+  .reel__head { padding-inline: var(--gutter); gap: 10px; }
+  .reel__title { font-size: clamp(32px, 10.6vw, 50px); }
+  .reel__meta { gap: 7px; max-width: 34ch; }
+  .reel__meta > p:not(.eyebrow) { font-size: 12px; line-height: 1.45; }
+  .reel__viewport { padding-block: 4px; }
+  .reel__track { gap: 12px; padding-inline: var(--gutter); }
+  .cocktail { width: 70vw; max-width: 260px; }
+  .cocktail__num { font-size: 38px; left: -2px; top: -18px; }
+  .cocktail__name { font-size: 18px; left: 12px; right: 12px; bottom: 12px; }
+  .cocktail__price { font-size: 9px; padding: 4px 8px; right: 10px; top: 10px; }
+  .cocktail__base { font-size: 9.5px; letter-spacing: .08em; margin-top: 7px; }
+  .reel__foot { padding-inline: var(--gutter); margin-top: 10px; gap: 10px; }
   .reel__scroll { display: none; }
+  .reel__count { font-size: 9.5px; }
 
-  .slider__arrow { width: 38px; height: 38px; }
-  .slider__arrow--prev { left: 4px; }
-  .slider__arrow--next { right: 4px; }
-  .slider__track { min-height: 0; }
+  /* ------------------------------------------------------- offers */
+  .offers { padding-top: 0; }
+  .slider__track { height: auto; min-height: 452px; border-radius: 20px; }
+  .offer { position: absolute; }
   .offer__inner {
     grid-template-columns: 1fr;
-    padding: 18px 18px 44px;
-    min-height: 470px;
+    padding: 16px 16px 40px;
+    gap: 4px;
     align-content: start;
-    gap: 6px;
   }
-  .offer__brand { font-size: 13px; }
-  .offer__title { font-size: clamp(34px, 11vw, 54px); }
-  .offer__title2 { font-size: clamp(26px, 8vw, 40px); }
-  .offer__media { position: absolute; right: -8%; bottom: 6%; width: 58%; opacity: .95; }
-  .offer__save { right: 8px; top: 44%; width: 78px; }
-  .offer__save b { font-size: 20px; }
-  .offer__cta { margin-top: 16px; }
-  .offer__foot { padding: 0 18px; }
+  .offer__brand { font-size: 12px; }
+  .offer__brand span { font-size: 6.5px; }
+  .offer__kicker { font-size: 19px; margin-top: 10px; }
+  .offer__title { font-size: clamp(32px, 10.6vw, 46px); }
+  .offer__title2 { font-size: clamp(24px, 7.6vw, 34px); }
+  .offer__when { font-size: 15px; margin-top: 8px; }
+  .offer__cta { margin-top: 14px; gap: 12px; }
+  .offer__cta .btn { padding: 11px 12px 11px 16px; font-size: 10px; }
+  .offer__stat strong { font-size: 15px; }
+  .offer__stat span { font-size: 8px; }
+  .offer__media {
+    position: absolute;
+    right: -12%;
+    bottom: 4%;
+    width: 62%;
+    opacity: .95;
+    pointer-events: none;
+  }
+  .offer__plate::before { inset: 2%; }
+  .offer__save { right: 10px; top: 42%; width: 74px; }
+  .offer__save b { font-size: 18px; }
+  .offer__save small, .offer__save em { font-size: 6.5px; letter-spacing: .12em; }
+  .offer__foot { padding: 0 16px; bottom: 12px; font-size: 6.5px; }
+  .slider__arrow { width: 34px; height: 34px; }
+  .slider__arrow--prev { left: 6px; }
+  .slider__arrow--next { right: 6px; }
+  .slider__dots { margin-top: 14px; }
 
-  .book__stage { padding: 0 0 6px; }
-  .book__spread { aspect-ratio: 1 / 1.42; width: 100%; }
-  .book__nav .round-btn { width: 36px; height: 36px; }
-  .book__nav .chips { max-width: calc(100% - 84px); }
-  .book__nav { gap: 6px; }
-  .book__nav .chip { padding: 7px 11px; font-size: 9.5px; }
-  .chapter__cn { font-size: 17px; }
-  .chapter__seal { width: 24px; }
-  .chapter__sub { font-size: 12px; }
-  .page__photo { margin-bottom: 10px; aspect-ratio: 1.55; }
+  /* --------------------------------------------------- menu book */
+  .book__head .display { font-size: clamp(30px, 9.4vw, 44px); }
+  .book__stage { padding-bottom: 0; }
+  .book__spread { width: 100%; aspect-ratio: 1 / 1.44; }
+  .book__page .page, .leaf .page { padding: 15px 14px 16px; }
+  .page__photo { aspect-ratio: 1.5; margin-bottom: 9px; }
+  .page__intro h3 { font-size: 20px; }
+  .page__intro h3 em { font-size: .6em; }
+  .page__intro p { font-size: 10.5px; line-height: 1.5; margin-top: 7px; }
+  .page__toc { padding-top: 10px; }
+  .page__toc li { font-size: 9.5px; padding: 3.5px 0; }
+  .chapter__cn { font-size: 16px; height: 1.8em; }
+  .chapter__title { font-size: clamp(22px, 7vw, 30px); }
+  .chapter__kicker { font-size: 7px; }
+  .chapter__seal { width: 22px; font-size: 9px; }
+  .chapter__sub { font-size: 11px; padding: 3px 0 7px; }
+  .chapter__list { gap: 6px; margin-top: 6px; }
+  .mitem__name { font-size: 11.5px; white-space: normal; }
+  .mitem__name em { font-size: .8em; margin-left: 3px; }
+  .mitem__price { font-size: 10.5px; }
+  .mitem__sub { font-size: 9px; line-height: 1.3; -webkit-line-clamp: 2; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+  .mitem { gap: 5px; }
+  .chapter__legend { font-size: 7.5px; gap: 8px; padding-top: 6px; }
+  .tasting__price b { font-size: 21px; }
+  .tasting__list li { font-size: 9.5px; gap: 6px; }
+  .cover__title { font-size: 30px; }
+  .cover__sub { font-size: 15px; }
+  .cover__open { font-size: 7.5px; padding: 6px 11px; }
+  .book__nav { margin-top: 14px; gap: 6px; }
+  .book__nav .round-btn { width: 34px; height: 34px; }
+  .book__nav .chips { max-width: calc(100% - 82px); padding: 4px; }
+  .book__nav .chip { padding: 7px 10px; font-size: 9px; }
+  .book__hint { font-size: 8.5px; margin-top: 10px; }
 
-  .marquee--outline span, .marquee span { font-size: clamp(38px, 13vw, 70px); }
+  /* ---------------------------------------------- fire and steam */
+  .marquee--outline span, .marquee span { font-size: clamp(34px, 11.6vw, 58px); }
+  .fs { padding: 4px var(--gutter) 30px; }
+  .fs__frame { height: 470px; border-radius: 18px; }
+  .fs__copy { top: 14px; width: calc(100% - 24px); }
+  .fs__copy .eyebrow { font-size: 8px; }
+  .fs__copy .display { font-size: clamp(22px, 6.8vw, 30px); margin-top: 6px; }
+  .fs__copy p:not(.eyebrow) { font-size: 11px; margin-top: 5px; }
+  .fs__copy .btn { margin-top: 11px; padding: 10px 12px 10px 16px; font-size: 9.5px; }
+  .fs__handle { width: 38px; margin-left: -19px; }
+  .fs__handle > span { width: 34px; height: 34px; font-size: 9px; }
+  .fs__label { font-size: 17px; bottom: 14px; }
+  .fs__label span { font-size: 7.5px; margin-bottom: 2px; }
+  .fs__label--left { left: 12px; }
+  .fs__label--right { right: 12px; }
+  .fs__card {
+    left: 12px; right: 12px; bottom: 62px;
+    padding: 9px 11px;
+    gap: 8px;
+    border-radius: 12px;
+    flex-wrap: wrap;
+  }
+  .fs__card h3 { font-size: 11.5px; flex-basis: 100%; }
+  .fs__card .btn { width: 100%; justify-content: space-between; padding: 9px 10px 9px 14px; font-size: 9px; }
 
-  .fs { padding-inline: var(--gutter); }
-  .fs__frame { height: 500px; border-radius: var(--radius); }
-  .fs__copy { width: calc(100% - 28px); }
-  .fs__copy .display { font-size: clamp(24px, 7.4vw, 34px); }
-  .fs__copy p:not(.eyebrow) { font-size: 12px; }
-  .fs__card { bottom: 74px; flex-direction: column; align-items: flex-start; gap: 8px; }
-  .fs__card .btn { width: 100%; justify-content: space-between; }
-  .fs__handle { width: 40px; margin-left: -20px; }
-  .fs__handle > span { width: 38px; height: 38px; font-size: 10px; }
+  /* ------------------------------------------------------- nights */
+  .nights { padding: 4px var(--gutter) 44px; }
+  .nights__panel { padding: 20px 0 24px; border-radius: 18px; }
+  .nights__head { padding: 0 14px; gap: 6px; }
+  .nights__head .display { font-size: clamp(24px, 7.6vw, 34px); }
+  .nights__head .eyebrow { font-size: 8.5px; }
+  .nights__rail { margin-top: 14px; padding-block: 16px; }
+  .nights__row { gap: 10px; padding-inline: 14px; animation-duration: 52s; }
+  .night { width: 68vw; max-width: 244px; }
+  .night__bar { padding: 9px 11px; }
+  .night__name { font-size: 16px; }
+  .night__day { font-size: 7px; padding: 3px 7px; }
+  .night__details-inner { padding: 0 11px 11px; }
+  .night__desc { font-size: 10.5px; }
+  .nights__hint { font-size: 8px; margin-top: 12px; }
 
-  .nights { padding-inline: var(--gutter); }
-  .nights__panel { padding-top: 22px; }
-  .nights__head { padding: 0 18px; gap: 8px; }
-  .nights__head .display { font-size: clamp(26px, 8.4vw, 40px); }
-  .nights__rail { mask-image: none; }
-  .nights__row { animation-duration: 54s; padding-inline: 18px; }
-  .night { width: 74vw; max-width: 268px; }
-  .nights__hint { font-size: 8.5px; }
+  /* ------------------------------------------------------ booking */
+  .booking { padding: 10px var(--gutter) 44px; }
+  .booking__card { border-radius: 18px; }
+  /* a short photo cover with just the title on it, then the seat chips */
+  .booking__visual { display: block; min-height: 0; }
+  .booking__photo { position: relative; inset: auto; width: 100%; height: 190px; object-fit: cover; }
+  .booking__visual-grad {
+    background: linear-gradient(180deg, rgba(20, 9, 7, .3) 0%, rgba(20, 9, 7, .05) 35%, rgba(20, 9, 7, .88) 100%);
+  }
+  .booking__visual-copy { position: absolute; left: 16px; right: 16px; top: auto; bottom: 12px; }
+  .booking__visual-copy .display { font-size: clamp(24px, 7.6vw, 32px); margin-top: 4px; }
+  .booking__visual-copy p:not(.eyebrow) { display: none; }
+  .booking__zones {
+    position: relative;
+    left: auto; right: auto; bottom: auto;
+    margin: 0;
+    padding: 11px 14px 13px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 7px;
+    scrollbar-width: none;
+    background: #1a0f0c;
+  }
+  .booking__zones::-webkit-scrollbar { display: none; }
+  .zone-chip { width: 62px; flex: none; }
+  .zone-chip span { font-size: 6.2px; }
 
-  .booking { padding-inline: var(--gutter); }
-  .booking__card { border-radius: var(--radius); }
-  .booking__visual { min-height: 210px; }
-  .booking__visual-copy { position: relative; left: auto; right: auto; top: auto; padding: 16px 16px 0; }
-  .booking__visual-grad { background: linear-gradient(0deg, rgba(20, 9, 7, .92) 0%, rgba(20, 9, 7, .45) 60%, rgba(20, 9, 7, .65) 100%); }
-  .booking__form { grid-template-columns: 1fr; grid-template-areas: 'days' 'times' 'guests' 'grid' 'notes' 'summary' 'error' 'actions' 'note'; padding: 16px 14px 20px; }
-  .booking__grid { grid-template-columns: 1fr; }
-  .booking__lines { grid-template-columns: 1fr; }
-  .booking__actions { grid-template-columns: 1fr; }
-  .daychip { width: 50px; }
-  .zone-chip { width: 66px; }
+  .booking__form {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'days' 'times' 'guests' 'grid' 'notes' 'summary' 'error' 'actions' 'note';
+    padding: 16px 14px 18px;
+    gap: 12px;
+  }
+  .booking__label { font-size: 9px; }
+  .booking__grid { grid-template-columns: 1fr; gap: 10px; }
+  .daychips { gap: 5px; margin-inline: -14px; padding-inline: 14px; }
+  .daychip { width: 48px; padding: 7px 3px; border-radius: 9px; }
+  .daychip b { font-size: 14px; }
+  .timechips { gap: 5px; }
+  .timechip { padding: 6px 9px; font-size: 9.5px; }
+  .stepper button { width: 32px; height: 32px; }
+  .stepper output { font-size: 17px; }
+  .booking__lines { grid-template-columns: 1fr; gap: 3px 10px; }
+  .booking__summary { padding: 11px 12px; }
+  .booking__pre-items { font-size: 9.5px !important; }
+  .booking__actions { grid-template-columns: 1fr; gap: 8px; }
+  .booking__actions .btn { padding: 13px 14px 13px 18px; font-size: 10.5px; }
+  .booking__note { font-size: 9px; }
+  .booking__done { padding: 18px 14px; }
+  .booking__done h3 { font-size: 20px; }
+  .booking__done p { font-size: 12px; }
+  .booking__done-actions { gap: 6px; }
+  .booking__done-actions .btn { font-size: 9px; padding: 9px 10px 9px 14px; }
 
-  .visit { padding-top: 44px; }
-  .visit__grid { gap: 26px; }
+  /* -------------------------------------------------------- visit */
+  .visit { padding: 40px var(--gutter) 46px; }
+  .visit__grid { gap: 24px; }
+  .visit .display { font-size: clamp(28px, 8.6vw, 38px); margin-top: 10px; }
+  .visit__col address { font-size: 14.5px; margin-top: 12px; }
+  .visit__links { font-size: 13px; margin: 12px 0 16px; }
+  .visit__hours li { font-size: 12.5px; padding: 8px 0; }
+  .visit__hours li em { font-size: 11px; }
+  .faq-item summary { font-size: 12.5px; padding: 11px 24px 11px 0; }
+  .faq-item p { font-size: 11.5px; }
 
-  .footer { padding-bottom: 54px; }
-  .footer__nav { gap: 16px; }
-  .footer__legal { font-size: 9px; line-height: 1.6; }
+  /* ------------------------------------------------------- footer */
+  .footer { padding: 30px var(--gutter) calc(48px + 36px); }
+  .footer__word { font-size: clamp(30px, 9vw, 40px); }
+  .footer__inner { gap: 22px; }
+  .footer__nav { gap: 14px; }
+  .footer__nav a { font-size: 12px; }
+  .footer__legal { font-size: 8.5px; line-height: 1.6; margin-top: 22px; }
 
-  .ticker { font-size: 9px; padding: 7px 0; }
-  .ticker__track span { gap: 16px; padding-right: 16px; }
+  /* ------------------------------------------------------- chrome */
+  .ticker { font-size: 8.5px; padding: 7px 0; }
+  .ticker__track span { gap: 14px; padding-right: 14px; }
+  .ticker__track span::after { font-size: 7px; }
+  .toast { bottom: calc(40px + env(safe-area-inset-bottom)); font-size: 11px; padding: 10px 15px; }
 
-  .venue__dialog { max-height: 92svh; border-radius: 20px; }
-  .venue__head, .venue__stage, .venue__foot { margin-inline: 14px; }
-  .venue__head { padding: 16px 10px 10px; }
-  .venue__foot { padding: 12px 10px 16px; }
-  .toast { bottom: calc(44px + env(safe-area-inset-bottom)); font-size: 11.5px; padding: 11px 16px; }
+  /* 3D venue picker */
+  .venue { padding: 10px; }
+  .venue__dialog { max-height: 94svh; border-radius: 18px; }
+  .venue__head { padding: 14px 8px 8px; margin-inline: 10px; }
+  .venue__head h2 { font-size: 22px; }
+  .venue__stage { margin-inline: 10px; min-height: 0; height: 46svh; }
+  .d3 { width: 90%; margin: -26% 0 0 -45%; }
+  .d3__label { font-size: 7px; }
+  .venue__hint { font-size: 8.5px; padding: 10px 10px 0; }
+  .venue__foot { padding: 10px 10px 14px; margin-inline: 10px; }
+  .venue__foot > span { font-size: 11px; }
 }
 
 /* --------------------------------------------------- tiny phones 380 - */

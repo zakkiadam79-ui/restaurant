@@ -196,34 +196,31 @@ address { font-style: normal; }
 
 .section__lead--center { margin-inline: auto; }
 
-/* price with the rupee glyph drawn as a mark, like the reference */
+/* prices read "Rs 1,690": a small, tracked currency mark beside the figure */
 .price {
   display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  align-items: baseline;
+  gap: .34em;
   font-family: var(--f-display);
   font-weight: 700;
   letter-spacing: -.02em;
+  white-space: nowrap;
 }
 
-.price__icon {
-  width: .52em;
-  height: .52em;
-  border: 1.6px solid currentColor;
-  border-radius: 2px;
+.price small,
+.ticket__total small {
+  font-family: var(--f-body);
+  font-size: .46em;
+  font-weight: 640;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .78;
+  transform: translateY(-.18em);
   display: inline-block;
-  position: relative;
-  flex: none;
-}
-.price__icon::after {
-  content: '';
-  position: absolute;
-  inset: 26% 22%;
-  border-top: 1.4px solid currentColor;
-  border-bottom: 1.4px solid currentColor;
 }
 
 .price--xl { font-size: clamp(30px, 3.4vw, 46px); color: var(--white); }
+.price--xl small { font-size: .4em; opacity: .7; }
 
 /* vegetarian / non-vegetarian marks used on the menu */
 .diet {

@@ -6,7 +6,7 @@
 
 import { DISHES, TABS } from './data/content.js';
 import { addDish, removeDish, subscribe, state, orderCount, clearOrder } from './store.js';
-import { $, money, dishImg, smoothScrollTo, toast, clamp } from './util.js';
+import { $, money, moneyHTML, dishImg, smoothScrollTo, toast, clamp } from './util.js';
 
 /* twelve places around the table, inset from the rim */
 const SPOTS = (() => {
@@ -185,7 +185,7 @@ export function initBoard() {
     });
 
     ticketCount.textContent = `${count} item${count === 1 ? '' : 's'}`;
-    ticketTotal.textContent = money(total);
+    ticketTotal.innerHTML = moneyHTML(total);
     ticketEmpty.hidden = entries.length > 0;
     $('[data-ticket-order]', section).dataset.total = String(total);
     return total;
