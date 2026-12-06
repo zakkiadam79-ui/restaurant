@@ -25,7 +25,7 @@ js/booking.js               reservation form, live ticket, .ics
 js/venue.js                 "book in 3D" seat picker
 js/store.js                 order + booking state (persisted)
 js/site.js                  nav, ticker, hours, FAQ, polishes
-js/util.js                  money, India-time hours, booking slots, helpers
+js/util.js                  money, Pakistan-time hours, booking slots, helpers
 assets/fonts/               self-hosted Archivo, Anton, Caveat, Inter Tight, Noto Serif SC subset
 assets/img/dishes/          dish cut-outs (full + first-paint size, WebP)
 assets/img/photos/          venue, kitchen and bar photography
@@ -128,14 +128,22 @@ it decodes.
 JS hook has an element, CSS braces balance, no undefined CSS variables, no
 placeholder copy. Page weight: 5.1 MB of images across 43 files (only the first
 paint of each dish is in the critical path, 377 KB), 2.9 MB of video that is
-lazy and halved on phones, 327 KB of fonts, 358 KB of HTML/CSS/JS.
+lazy and halved on phones, 327 KB of fonts, 382 KB of HTML/CSS/JS.
 
-A jsdom run boots `js/main.js` and drives the page — 37 checks, all passing,
+`python3 tools/typography.py` — classifies every CSS rule by role (display,
+heading, body, menu-book compact, label) and checks legibility floors (body
+≥ 11.5px, menu-book compact ≥ 10.5px, micro-labels ≥ 8.5px, headings ≥ 15px),
+body line-height ≥ 1.45, heading descender clearance, tracking not tighter than
+−0.025em on body/headings, and no unguarded `nowrap` on multi-word text —
+0 problems, 0 notes.
+
+A jsdom run boots `js/main.js` and drives the page — 48 checks, all passing,
 no console errors: component counts (8 plates, 5 tabs, 9 strips, 8 cocktails,
 3 offers, 7 leaves, 12 night cards, 14 day chips with closed days disabled),
-live order totals, ×n badges, hero paging, the dish panel, booking validation
-then success, the pre-order riding into the booking ticket, the 3D seat picker
-handing its seat to the booking, and the offer slider.
+live order totals in `Rs`, ×n badges, hero paging, the dish panel, booking
+validation then success, the pre-order riding into the booking ticket, the 3D
+seat picker handing its seat to the booking, the offer slider, and Clifton
+Karachi / `+92` contact details.
 
 Known limit: no browser could be installed in the build sandbox (Chromium,
 Playwright, pyppeteer and the Debian mirrors were all unreachable), so the
@@ -162,4 +170,5 @@ pass on a real device is the one check still outstanding.
 | `tools/build-cjk.py` | pulls the ~80 Chinese characters the site uses into one 16 KB woff2 |
 | `tools/css-build.py` | concatenates `css/*.css` into the single `css/app.css` (add `--watch`) |
 | `tools/audit.py` | the static checks listed under **Verified** |
+| `tools/typography.py` | role-based font-size, line-height, tracking and wrapping legibility audit |
 

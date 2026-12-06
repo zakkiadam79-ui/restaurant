@@ -141,11 +141,11 @@
 .brand__word {
   display: flex;
   flex-direction: column;
-  line-height: .82;
+  line-height: .9;
   font-family: var(--f-display);
   font-stretch: 118%;
   font-weight: 800;
-  letter-spacing: -.03em;
+  letter-spacing: -.022em;
 }
 .brand__the {
   font-family: var(--f-hand);
@@ -226,7 +226,7 @@
   font-weight: 800;
   text-transform: uppercase;
   font-size: clamp(26px, 8vw, 40px);
-  letter-spacing: -.03em;
+  letter-spacing: -.02em;
   line-height: 1.42;
   border-bottom: 1px solid rgba(255, 253, 249, .12);
   display: flex;
@@ -406,7 +406,7 @@
   font-stretch: 112%;
   font-size: clamp(24px, 3vw, 34px);
   text-transform: uppercase;
-  letter-spacing: -.03em;
+  letter-spacing: -.018em;
   line-height: 1;
 }
 .venue__head .eyebrow { color: var(--crimson); margin-bottom: 6px; }
@@ -457,6 +457,7 @@
 .venue__foot > span { font-size: 13px; color: var(--ink-soft); }
 
 /* --------------------------------------------------------------- toast */
+/* a toast is read at a glance, so it gets body size, not micro size */
 .toast {
   position: fixed;
   left: 50%;
@@ -467,9 +468,10 @@
   color: var(--white);
   padding: 13px 20px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 560;
-  letter-spacing: .02em;
+  letter-spacing: .01em;
+  line-height: 1.45;
   box-shadow: var(--shadow);
   opacity: 0;
   transition: opacity .3s var(--ease), transform .4s var(--ease-back);
@@ -545,7 +547,7 @@
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
