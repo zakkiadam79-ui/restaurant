@@ -16,7 +16,7 @@ export function initKitchen() {
   wrap.innerHTML = COMBOS.map(
     (c) => `
     <article class="combo">
-      <div class="combo__media">
+      <div class="combo__media" data-missing-label="${c.name}">
         <img src="${photoImg(c.photo)}" alt="${c.name}" width="700" height="600" loading="lazy" decoding="async">
         <span class="combo__tag">${c.tag}</span>
         <div class="combo__meta">
@@ -46,7 +46,7 @@ export function initDining() {
 
   wrap.innerHTML = DINING.strips.map(
     (s, i) => `
-    <div class="strip${s.open ? ' is-open' : ''}" data-strip="${s.id}" role="button" tabindex="0"
+    <div class="strip${s.open ? ' is-open' : ''}" data-strip="${s.id}" data-missing-label="${s.title || s.label}" role="button" tabindex="0"
          aria-expanded="${s.open ? 'true' : 'false'}" aria-label="${s.label}">
       <img src="${photoImg(s.photo)}" alt="${s.label}" width="900" height="1200" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async">
       <span class="strip__label">${s.label}</span>
@@ -126,7 +126,7 @@ export function initReel() {
     (c, i) => `
     <article class="cocktail${c.alcohol ? '' : ' cocktail--na'}">
       <span class="cocktail__num">${String(i + 1).padStart(2, '0')}</span>
-      <div class="cocktail__card">
+      <div class="cocktail__card" data-missing-label="${c.name}">
         <img src="${photoImg(c.image)}" alt="${c.name}" width="600" height="740" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async">
         <span class="cocktail__price">${money(c.price)}</span>
         <p class="cocktail__name">${c.name}</p>
@@ -429,7 +429,7 @@ export function initNights() {
 
   const card = (n) => `
     <article class="night" data-night="${n.id}" tabindex="0">
-      <div class="night__photo">
+      <div class="night__photo" data-missing-label="${n.name}">
         <img src="${photoImg(n.photo)}" alt="${n.name}" width="520" height="560" loading="lazy" decoding="async">
         <span class="night__day">${n.day}</span>
       </div>

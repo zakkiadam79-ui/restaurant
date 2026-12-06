@@ -11,9 +11,10 @@ import { initBook } from './book.js';
 import { initFireSteam, initLazyVideos } from './firesteam.js';
 import { initBooking } from './booking.js';
 import { initVenue } from './venue.js';
-import { revealOnScroll } from './util.js';
+import { revealOnScroll, installImageFallback } from './util.js';
 
 function boot() {
+  installImageFallback();
   initTicker();
   initNav();
   initSectionLinks();

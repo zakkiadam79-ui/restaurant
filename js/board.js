@@ -72,7 +72,7 @@ export function initBoard() {
       const qty = state.order[dish.id] || 0;
 
       li.innerHTML = `
-        <div class="dish-row__thumb">
+        <div class="dish-row__thumb" data-missing-label="">
           <img src="${dishImg(dish.image, true)}" alt="" width="54" height="54" loading="lazy" decoding="async">
         </div>
         <div class="dish-row__body">

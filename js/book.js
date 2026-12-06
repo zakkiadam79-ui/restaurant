@@ -114,7 +114,7 @@ function photoPage(ch, nextCh) {
   if (!ch) return '';
   return `
     <div class="page">
-      ${ch.photo ? `<div class="page__photo"><img src="${photoImg(ch.photo)}" alt="${ch.title}" width="900" height="600" loading="lazy" decoding="async"></div>` : ''}
+      ${ch.photo ? `<div class="page__photo" data-missing-label="${ch.title}"><img src="${photoImg(ch.photo)}" alt="${ch.title}" width="900" height="600" loading="lazy" decoding="async"></div>` : ''}
       <div class="page__intro">
         <h3>${ch.cn} <em>${ch.title}</em></h3>
         <p>${ch.subtitle}. ${ch.id === 'dim-sum' ? 'Everything on these pages is cooked for the wok hei — fast, hot, and to order.' : ''}</p>
@@ -183,7 +183,7 @@ export function initBook() {
   // the last leaf's back closes on the photographic end paper
   leafData[leafData.length - 1].back = `
     <div class="page">
-      <div class="page__photo page__photo--tall"><img src="${photoImg('dining-room')}" alt="The dining room" width="900" height="600" loading="lazy"></div>
+      <div class="page__photo page__photo--tall" data-missing-label="The Wok"><img src="${photoImg('dining-room')}" alt="The dining room" width="900" height="600" loading="lazy"></div>
       <div class="page__intro">
         <h3>Thank <em>you</em></h3>
         <p>That is the whole menu. The kitchen changes four plates a week with the market — ask your server what is new.</p>

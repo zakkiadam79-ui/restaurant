@@ -143,6 +143,28 @@ export function slotsFor(day, now = nowInIndia()) {
   return out;
 }
 
+/* Any image that has not landed yet (or fails on a slow connection) is
+   replaced by a tinted panel carrying its label, so a card never shows a
+   broken-image icon. The markup stays the same once the file exists. */
+export function installImageFallback() {
+  document.addEventListener(
+    'error',
+    (e) => {
+      const img = e.target;
+      if (!(img instanceof HTMLImageElement)) return;
+      if (img.dataset.fallbackDone) return;
+      img.dataset.fallbackDone = '1';
+      const holder = img.closest(
+        '.combo__media, .strip, .cocktail__card, .night__photo, .dish-row__thumb, .page__photo, .booking__visual, .offer__plate, .kitchen__hero, .fs__frame, .slot'
+      );
+      if (holder) holder.classList.add('img-missing');
+      img.style.opacity = '0';
+      img.setAttribute('aria-hidden', 'true');
+    },
+    true
+  );
+}
+
 /* ---- misc ------------------------------------------------------------- */
 export function debounce(fn, wait = 160) {
   let t;
