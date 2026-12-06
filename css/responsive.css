@@ -136,10 +136,17 @@
   .reel__foot { margin-top: 16px; }
 
   .book__stage {
+    position: relative;
+    top: auto;
     height: auto;
     min-height: 0;
-    padding-bottom: 8px;
+    padding-bottom: 84px;
     perspective: none;
+  }
+  .book__nav {
+    position: relative;
+    left: auto; right: auto; bottom: auto;
+    margin-top: 18px;
   }
   .book__spread {
     width: min(100%, 520px);
@@ -341,9 +348,6 @@
   .booking__visual-copy { position: relative; left: auto; right: auto; top: auto; padding: 16px 16px 0; }
   .booking__visual-grad { background: linear-gradient(0deg, rgba(20, 9, 7, .92) 0%, rgba(20, 9, 7, .45) 60%, rgba(20, 9, 7, .65) 100%); }
   .booking__form { grid-template-columns: 1fr; grid-template-areas: 'days' 'times' 'guests' 'grid' 'notes' 'summary' 'error' 'actions' 'note'; padding: 16px 14px 20px; }
-  .booking__form > .booking__field--slots:nth-of-type(1) { grid-area: days; }
-  .booking__form > .booking__field--slots:nth-of-type(2) { grid-area: times; }
-  .booking__form > .booking__field:nth-of-type(3) { grid-area: guests; }
   .booking__grid { grid-template-columns: 1fr; }
   .booking__lines { grid-template-columns: 1fr; }
   .booking__actions { grid-template-columns: 1fr; }

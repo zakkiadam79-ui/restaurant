@@ -25,7 +25,7 @@ export const isPhone = () => window.matchMedia('(max-width: 900px)').matches;
 export const dishImg = (name, small = false) =>
   `assets/img/dishes/${name}${small ? '-sm' : ''}.webp`;
 
-export const photoImg = (name) => `assets/img/photos/${name}.jpg`;
+export const photoImg = (name) => `assets/img/photos/${name}.webp`;
 
 /* ---- Indian clock ----------------------------------------------------- */
 export function nowInIndia(date = new Date()) {

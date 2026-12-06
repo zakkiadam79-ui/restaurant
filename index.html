@@ -237,7 +237,7 @@
 <section class="kitchen" id="kitchen" data-kitchen>
   <div class="kitchen__hero">
     <video class="kitchen__video" data-lazy-video muted loop playsinline preload="none"
-           poster="assets/img/photos/wok-fire.jpg" data-src="assets/video/wok.mp4" data-src-sm="assets/video/wok-540.mp4"
+           poster="assets/img/photos/wok-poster.webp" data-src="assets/video/wok.mp4" data-src-sm="assets/video/wok-540.mp4"
            aria-label="The wok station at full flame"></video>
     <div class="kitchen__scrim" aria-hidden="true"></div>
     <div class="kitchen__copy">
@@ -327,17 +327,18 @@
     <div class="book__spread" data-book-spread>
       <div class="book__leaves" data-book-leaves></div>
     </div>
+  <div class="book__nav">
+      <button class="round-btn round-btn--crimson" type="button" data-book-prev aria-label="Previous chapter">
+        <svg viewBox="0 0 20 20" role="presentation"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="chips" data-book-chips role="tablist" aria-label="Menu chapters"></div>
+      <button class="round-btn round-btn--crimson" type="button" data-book-next aria-label="Next chapter">
+        <svg viewBox="0 0 20 20" role="presentation"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
   </div>
 
-  <div class="book__nav">
-    <button class="round-btn round-btn--crimson" type="button" data-book-prev aria-label="Previous chapter">
-      <svg viewBox="0 0 20 20" role="presentation"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <div class="chips" data-book-chips role="tablist" aria-label="Menu chapters"></div>
-    <button class="round-btn round-btn--crimson" type="button" data-book-next aria-label="Next chapter">
-      <svg viewBox="0 0 20 20" role="presentation"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-  </div>
+
   <p class="book__hint">Scroll to turn the pages · tap a chapter to jump</p>
 </section>
 
@@ -349,9 +350,9 @@
 <section class="fs" data-fs aria-label="Fire and steam">
   <div class="fs__frame">
     <video class="fs__video fs__video--fire" data-lazy-video muted loop playsinline preload="none"
-           poster="assets/img/photos/wok-fire.jpg" data-src="assets/video/fire.mp4" data-src-sm="assets/video/fire-540.mp4" aria-hidden="true"></video>
+           poster="assets/img/photos/wok-poster.webp" data-src="assets/video/fire.mp4" data-src-sm="assets/video/fire-540.mp4" aria-hidden="true"></video>
     <video class="fs__video fs__video--steam" data-lazy-video muted loop playsinline preload="none"
-           poster="assets/img/photos/dim-sum-service.jpg" data-src="assets/video/steam.mp4" data-src-sm="assets/video/steam-540.mp4" aria-hidden="true"></video>
+           poster="assets/img/photos/steam-poster.webp" data-src="assets/video/steam.mp4" data-src-sm="assets/video/steam-540.mp4" aria-hidden="true"></video>
 
     <div class="fs__copy">
       <p class="eyebrow eyebrow--cream">Two stations · one kitchen</p>
@@ -402,7 +403,7 @@
 <section class="booking" id="book" data-booking>
   <div class="booking__card">
     <div class="booking__visual">
-      <img class="booking__photo" data-booking-photo src="assets/img/photos/terrace-sunset.jpg" alt="The terrace at sunset" width="900" height="1200">
+      <img class="booking__photo" data-booking-photo src="assets/img/photos/terrace-sunset.webp" alt="The terrace at sunset" width="900" height="1200">
       <div class="booking__visual-grad" aria-hidden="true"></div>
       <div class="booking__visual-copy">
         <p class="eyebrow eyebrow--cream" data-book-eyebrow>Reservations</p>
@@ -433,7 +434,7 @@
         </div>
       </div>
 
-      <div class="booking__grid">
+      <div class="booking__grid booking__area-grid">
         <label class="field">
           <span>Name</span>
           <input type="text" name="name" autocomplete="name" placeholder="Your name" required>
@@ -444,12 +445,12 @@
         </label>
       </div>
 
-      <label class="field">
+      <label class="field booking__area-notes">
         <span>Anything we should know? <i>Allergies, celebration, quiet corner</i></span>
         <textarea name="notes" rows="2" placeholder="Optional"></textarea>
       </label>
 
-      <div class="booking__summary" data-booking-summary>
+      <div class="booking__summary booking__area-summary" data-booking-summary>
         <div class="booking__summary-top">
           <p class="eyebrow">Your table</p>
           <p class="booking__ref" data-booking-ref>#WOK—</p>
@@ -466,9 +467,9 @@
         </div>
       </div>
 
-      <p class="booking__error" data-booking-error role="alert" hidden></p>
+      <p class="booking__error booking__area-error" data-booking-error role="alert" hidden></p>
 
-      <div class="booking__actions">
+      <div class="booking__actions booking__area-actions">
         <button class="btn btn--crimson btn--block" type="submit">
           <span data-submit-label>Request my table</span>
           <span class="btn__dot" aria-hidden="true">
@@ -477,7 +478,7 @@
         </button>
         <button class="btn btn--outline btn--block" type="button" data-venue-open>Book in 3D view</button>
       </div>
-      <p class="booking__note">Tables are held for 20 minutes. Groups of 9+ are confirmed by phone.</p>
+      <p class="booking__note booking__area-note">Tables are held for 20 minutes. Groups of 9+ are confirmed by phone.</p>
 
       <div class="booking__done" data-booking-done hidden>
         <p class="booking__stamp">Requested</p>

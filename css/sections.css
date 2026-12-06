@@ -1242,7 +1242,7 @@
   border-radius: var(--radius-l);
   overflow: hidden;
   box-shadow: 0 40px 80px -46px rgba(74, 10, 19, .7);
-  min-height: clamp(300px, 37vw, 420px);
+  height: clamp(320px, 38vw, 430px);
 }
 
 .offer {
@@ -1487,12 +1487,15 @@
   position: relative;
   background: var(--white);
   overflow: clip;
+  padding-bottom: clamp(30px, 4vw, 60px);
 }
 
 .book__head .display em { font-style: normal; color: var(--gold-deep); }
 
 .book__stage {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 2;
   height: 100svh;
   min-height: 560px;
   display: flex;
@@ -1910,13 +1913,14 @@
 
 /* book nav under the book */
 .book__nav {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: clamp(10px, 2vh, 26px);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: clamp(8px, 1.4vw, 16px);
   padding: 0 var(--gutter);
-  margin-top: clamp(6px, 1.6vw, 18px);
-  position: relative;
   z-index: 4;
 }
 .book__nav .chips {
@@ -2379,9 +2383,15 @@
 }
 
 .booking__field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.booking__field--slots:nth-of-type(1) { grid-area: days; }
-.booking__field--slots:nth-of-type(2) { grid-area: times; }
-.booking__field:nth-of-type(3) { grid-area: guests; }
+.booking__field--days { grid-area: days; }
+.booking__field--times { grid-area: times; }
+.booking__field--guests { grid-area: guests; }
+.booking__area-grid { grid-area: grid; }
+.booking__area-notes { grid-area: notes; }
+.booking__area-summary { grid-area: summary; }
+.booking__area-error { grid-area: error; }
+.booking__area-actions { grid-area: actions; }
+.booking__area-note { grid-area: note; }
 
 .booking__label {
   display: flex;
@@ -2470,8 +2480,7 @@
 }
 .stepper__hint { font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-left: 2px; }
 
-.booking__grid { grid-area: grid; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.booking__form > .field:nth-of-type(3) { grid-area: notes; }
+.booking__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
 .booking__summary {
   grid-area: summary;
@@ -2676,6 +2685,7 @@
 
 /* ============================================================== FOOTER */
 .footer {
+  padding-bottom: calc(clamp(50px, 6vw, 70px) + 40px);
   background: linear-gradient(180deg, #1d1512, #140e0c);
   color: var(--cream);
   padding: clamp(38px, 5vw, 64px) var(--gutter) clamp(50px, 6vw, 70px);

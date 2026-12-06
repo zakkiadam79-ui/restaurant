@@ -28,7 +28,9 @@
   --ink-soft: #4a3f3a;
   --muted: #8a7c73;
   --line: rgba(28, 21, 18, .14);
-  --line-light: rgba(255, 253, 249, .22);
+  --radius-s: 10px;
+  --radius: 18px;
+  --radius-l: 28px;
   --veg: #2f7a43;
   --nonveg: #b31f33;
   --charcoal: #1b1310;
@@ -46,7 +48,6 @@
   --radius-s: 10px;
   --radius: 18px;
   --radius-l: 28px;
-  --radius-xl: 44px;
   --nav-h: 74px;
 
   /* easing */

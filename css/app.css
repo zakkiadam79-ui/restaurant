@@ -29,7 +29,9 @@
   --ink-soft: #4a3f3a;
   --muted: #8a7c73;
   --line: rgba(28, 21, 18, .14);
-  --line-light: rgba(255, 253, 249, .22);
+  --radius-s: 10px;
+  --radius: 18px;
+  --radius-l: 28px;
   --veg: #2f7a43;
   --nonveg: #b31f33;
   --charcoal: #1b1310;
@@ -47,7 +49,6 @@
   --radius-s: 10px;
   --radius: 18px;
   --radius-l: 28px;
-  --radius-xl: 44px;
   --nav-h: 74px;
 
   /* easing */
@@ -2107,7 +2108,7 @@ address { font-style: normal; }
   border-radius: var(--radius-l);
   overflow: hidden;
   box-shadow: 0 40px 80px -46px rgba(74, 10, 19, .7);
-  min-height: clamp(300px, 37vw, 420px);
+  height: clamp(320px, 38vw, 430px);
 }
 
 .offer {
@@ -2352,12 +2353,15 @@ address { font-style: normal; }
   position: relative;
   background: var(--white);
   overflow: clip;
+  padding-bottom: clamp(30px, 4vw, 60px);
 }
 
 .book__head .display em { font-style: normal; color: var(--gold-deep); }
 
 .book__stage {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 2;
   height: 100svh;
   min-height: 560px;
   display: flex;
@@ -2775,13 +2779,14 @@ address { font-style: normal; }
 
 /* book nav under the book */
 .book__nav {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: clamp(10px, 2vh, 26px);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: clamp(8px, 1.4vw, 16px);
   padding: 0 var(--gutter);
-  margin-top: clamp(6px, 1.6vw, 18px);
-  position: relative;
   z-index: 4;
 }
 .book__nav .chips {
@@ -3244,9 +3249,15 @@ address { font-style: normal; }
 }
 
 .booking__field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.booking__field--slots:nth-of-type(1) { grid-area: days; }
-.booking__field--slots:nth-of-type(2) { grid-area: times; }
-.booking__field:nth-of-type(3) { grid-area: guests; }
+.booking__field--days { grid-area: days; }
+.booking__field--times { grid-area: times; }
+.booking__field--guests { grid-area: guests; }
+.booking__area-grid { grid-area: grid; }
+.booking__area-notes { grid-area: notes; }
+.booking__area-summary { grid-area: summary; }
+.booking__area-error { grid-area: error; }
+.booking__area-actions { grid-area: actions; }
+.booking__area-note { grid-area: note; }
 
 .booking__label {
   display: flex;
@@ -3335,8 +3346,7 @@ address { font-style: normal; }
 }
 .stepper__hint { font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-left: 2px; }
 
-.booking__grid { grid-area: grid; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.booking__form > .field:nth-of-type(3) { grid-area: notes; }
+.booking__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
 .booking__summary {
   grid-area: summary;
@@ -3541,6 +3551,7 @@ address { font-style: normal; }
 
 /* ============================================================== FOOTER */
 .footer {
+  padding-bottom: calc(clamp(50px, 6vw, 70px) + 40px);
   background: linear-gradient(180deg, #1d1512, #140e0c);
   color: var(--cream);
   padding: clamp(38px, 5vw, 64px) var(--gutter) clamp(50px, 6vw, 70px);
@@ -3762,10 +3773,17 @@ address { font-style: normal; }
   .reel__foot { margin-top: 16px; }
 
   .book__stage {
+    position: relative;
+    top: auto;
     height: auto;
     min-height: 0;
-    padding-bottom: 8px;
+    padding-bottom: 84px;
     perspective: none;
+  }
+  .book__nav {
+    position: relative;
+    left: auto; right: auto; bottom: auto;
+    margin-top: 18px;
   }
   .book__spread {
     width: min(100%, 520px);
@@ -3967,9 +3985,6 @@ address { font-style: normal; }
   .booking__visual-copy { position: relative; left: auto; right: auto; top: auto; padding: 16px 16px 0; }
   .booking__visual-grad { background: linear-gradient(0deg, rgba(20, 9, 7, .92) 0%, rgba(20, 9, 7, .45) 60%, rgba(20, 9, 7, .65) 100%); }
   .booking__form { grid-template-columns: 1fr; grid-template-areas: 'days' 'times' 'guests' 'grid' 'notes' 'summary' 'error' 'actions' 'note'; padding: 16px 14px 20px; }
-  .booking__form > .booking__field--slots:nth-of-type(1) { grid-area: days; }
-  .booking__form > .booking__field--slots:nth-of-type(2) { grid-area: times; }
-  .booking__form > .booking__field:nth-of-type(3) { grid-area: guests; }
   .booking__grid { grid-template-columns: 1fr; }
   .booking__lines { grid-template-columns: 1fr; }
   .booking__actions { grid-template-columns: 1fr; }
